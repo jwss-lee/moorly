@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Primeros pasos</a><a href="#panel">Panel de la barra de menús</a><a href="#drop">Arrastrar para subir</a><a href="#local">Carpetas locales</a>
-<a href="#context">Menú de función rápida del Finder</a><a href="#vault">Bóvedas</a><a href="#search">Búsqueda de archivos</a><a href="#logs">Registros en vivo</a><a href="#terminal">Terminal</a>
+<a href="#context">Menú de función rápida del Finder</a><a href="#vault">Bóvedas</a><a href="#search">Búsqueda de archivos</a><a href="#logs">Registros en vivo</a><a href="#terminal">Terminal</a><a href="#ai">Acceso de IA</a>
 <a href="#permissions">Permisos</a><a href="#pro">Gratis y Pro</a><a href="#faq">Preguntas frecuentes</a><a href="#contact">Contacto</a>
 </nav>
 
@@ -49,7 +49,7 @@ También puede trabajar con carpetas que ya están en tu Mac, como iCloud Drive 
 <li><b>Frecuentes</b> muestra las carpetas que has abierto al menos dos veces en los últimos 30 días, empezando por las más abiertas. Define cuántas se muestran por servidor en <b>Ajustes › Barra de menús</b>.</li>
 <li>Las carpetas que abre Moorly conservan su historial, así que ◀ (Atrás) y <kbd>⌘↑</kbd> del Finder te llevan a la carpeta contenedora.</li>
 <li class="li-transfers"><b>Transferencias</b>: haz clic en ⇅ arriba del panel (o en <b>Transferencias…</b> del menú contextual) para ver subidas y descargas, con progreso, motivo de los errores, <b>Reintentar</b> y <b>Pausar</b> por servidor. Las transferencias completadas desaparecen tras el periodo elegido en <b>Ajustes › General › Conservar transferencias completadas durante</b> (1 día por omisión); las fallidas se mantienen hasta 7 días.</li>
-<li class="li-foldersync"><b>Sincronización de carpetas</b>: desde el menú <b>…</b> de un servidor o <b>Sincronización de carpetas…</b> en el menú contextual, compara una carpeta del Mac con una del servidor y transfiere solo lo que cambió. <b>Comparar</b> muestra antes una vista previa; los archivos cambiados por separado en el destino se indican como conflictos en lugar de sobrescribirse. En el Finder, haz clic con la tecla Control en una carpeta de un servidor montado › <b>Moorly: Sincronizar esta carpeta…</b> para abrirla con el servidor y la carpeta ya rellenados; solo tienes que elegir la carpeta del Mac. También con el botón <b>Sincronizar</b> de la parte inferior del panel.</li>
+<li class="li-foldersync"><b>Sincronización de carpetas</b>: desde el menú <b>…</b> de un servidor o <b>Sincronización de carpetas…</b> en el menú contextual, compara una carpeta del Mac con una del servidor y transfiere solo lo que cambió. <b>Comparar</b> muestra antes una vista previa; los archivos cambiados por separado en el destino se indican como conflictos en lugar de sobrescribirse. En el Finder, haz clic con la tecla Control en una carpeta de un servidor montado › <b>Moorly: Sincronizar esta carpeta…</b> para abrirla con el servidor y la carpeta ya rellenados; solo tienes que elegir la carpeta del Mac. También con el botón <b>Sincronizar</b> de la parte inferior del panel. El modo <b>Espejo</b> solo elimina archivos que ya se sincronizaron juntos antes. En una primera sincronización, los archivos que solo existen en el destino se conservan y aparecen como “Conservados”, y el destino se vuelve a comprobar justo antes de cambiar nada. En cada tarea puedes elegir si se distinguen mayúsculas y minúsculas en los nombres.</li>
 </ul>
 
 <h3 id="groups">Muchos servidores: árbol y pestañas</h3>
@@ -143,24 +143,39 @@ También puede trabajar con carpetas que ya están en tu Mac, como iCloud Drive 
 </ul>
 <div class="tip">En SFTP, Moorly usa <code>tail -F</code> en el servidor, así que las líneas aparecen casi al instante. En cuentas que no pueden ejecutar comandos y en otros tipos de servidor, Moorly lee los datos nuevos cada 1,5 segundos.</div>
 
-<h2 id="terminal">Terminal (iTerm2 · Terminal)</h2>
+<h2 id="terminal">Terminal</h2>
 <ul>
-<li>Haz clic con la tecla Control pulsada en un servidor SFTP de la lista de conexiones › <b>Abrir en iTerm2</b> (o en <b>…</b> en el panel). Elige la app en <b>Ajustes › Terminal</b>.</li>
-<li><b>Configurar acceso sin contraseña…</b> crea una clave SSH para este Mac (por omisión, <code>~/.ssh/moorly_ed25519</code>) y añade una línea de clave pública a <code>~/.ssh/authorized_keys</code> en el servidor. A partir de entonces, el terminal no te pide la contraseña.</li>
+<li><b>Abrir</b>: haz clic en el botón <b>&gt;_</b> de la fila de un servidor SSH en el panel de la barra de menús, o pulsa <b>⌘K</b> (Conexión rápida) en una ventana de terminal. Moorly se conecta con la contraseña, la clave y el host de salto guardados. La versión gratuita permite un panel de terminal a la vez.</li>
+<li><b>Pestañas y paneles divididos</b>: ⌘T (nueva pestaña en la carpeta actual), ⌘D (dividir a la derecha), ⇧⌘D (dividir hacia abajo). Mantén pulsado un panel durante medio segundo y arrástralo al borde de otro panel o a otra pestaña o ventana. También puedes usar <b>… › Mover panel a otra pestaña</b>; la conexión sigue abierta.</li>
+<li><b>Lista de archivos</b> (⇧⌘B): sigue la carpeta actual del shell. Haz doble clic para abrir; arrastra al Finder para descargar.</li>
+<li><b>Soltar archivos</b>: suelta archivos del Finder sobre el terminal para subirlos a la carpeta actual del shell. Si dentro del terminal usaste <code>ssh</code> para entrar en otro servidor, los archivos van a ese servidor; si Moorly aún no lo conoce, añade la conexión y la subida continúa.</li>
+<li><b>Mantener sesiones activas</b>: en la lista de servidores del terminal, haz clic con la tecla Control pulsada en el servidor › <b>Ajustes de inicio…</b> y actívalo. El terminal se une a una sesión de tmux en el servidor, así que al volver a conectar o reabrir la app recuperas la misma pantalla.</li>
+<li><b>Reenvío de puertos</b> (Pro): <b>… › Reenvío de puertos…</b> conecta un puerto del servidor (por ejemplo, una base de datos en el 5432) con un puerto <code>localhost</code> de este Mac.</li>
+<li><b>Notas del servidor</b>: el campo <b>Nota</b> del editor de conexión. La primera línea aparece encima del terminal y en la lista de la barra de menús, y se sincroniza con tus otros Mac. No escribas contraseñas ahí.</li>
+<li><b>Terminal de este Mac</b>: una app del App Store no puede abrir directamente un shell en este Mac, así que Moorly se conecta a este Mac (127.0.0.1) mediante la <b>Sesión remota</b> de macOS (Ajustes del Sistema › General › Compartir). Sigue la configuración, que solo se hace una vez.</li>
+<li><b>Ajustes › Terminal</b>: temas y tipos de letra, importación de iTerm2, fuente de entrada, un atajo global y más. También puedes abrir los servidores en iTerm2 o Terminal (Moorly copia el comando ssh para que lo pegues).</li>
+<li><b>Configurar acceso sin contraseña…</b> crea una clave SSH para este Mac (por omisión, <code>~/.ssh/moorly_ed25519</code>) y añade una línea de clave pública a <code>~/.ssh/authorized_keys</code> en el servidor, para que otras herramientas como iTerm2 o Claude Code también puedan iniciar sesión sin contraseña.</li>
+</ul>
+
+<h2 id="ai">Acceso de IA (MCP)</h2>
+<ul>
+<li>Actívalo en <b>Ajustes › IA</b> para que herramientas de IA como Claude Code, Claude Desktop o Cursor lean archivos y ejecuten comandos en los servidores guardados en Moorly. Está desactivado por omisión.</li>
+<li>Moorly solo acepta conexiones desde este Mac (127.0.0.1) y exige el token que aparece en esa pantalla. Copia el comando de configuración para tu herramienta desde la misma pantalla.</li>
+<li>Elige <b>Desactivado · Solo lectura · Preguntar antes · Completo</b> para cada servidor (por omisión, Desactivado). Con “Preguntar antes”, cada escritura o comando muestra una confirmación en Moorly. Si un servidor tiene una nota, la IA la lee primero.</li>
+<li>El registro de la misma pantalla muestra lo que hizo la IA. Las contraseñas nunca se pasan a la IA.</li>
 </ul>
 
 <h2 id="permissions">Permisos: ¿por qué pregunta macOS?</h2>
 <table>
 <tr><th>Lo que pregunta macOS</th><th>Por qué</th></tr>
-<tr><td>“Moorly quiere controlar Finder”</td><td>Para registrar las carpetas recientes y frecuentes, Moorly comprueba qué carpeta muestra la ventana del Finder en primer plano. Solo lo hace mientras el Finder está en primer plano y nunca toca tus archivos. Para desactivarlo: <b>Ajustes › Barra de menús › Recordar carpetas abiertas en Finder</b></td></tr>
-<tr><td>“Moorly quiere controlar iTerm2 (Terminal)”</td><td>Para enviar un comando <code>ssh</code> cuando abres un servidor en el terminal.</td></tr>
-<tr><td>Un selector de carpetas</td><td>Tú eliges exactamente qué carpetas puede usar Moorly, como las carpetas locales o dónde guardar una clave SSH.</td></tr>
-<tr><td>Notificaciones</td><td>Avisos de vigilancia de registros.</td></tr>
+<tr><td>Un selector de carpetas</td><td>Tú eliges exactamente qué carpetas puede usar Moorly, como las carpetas locales, dónde guardar archivos o dónde guardar una clave SSH.</td></tr>
+<tr><td>Red local</td><td>Se pide cuando te conectas a un servidor de tu propia red, como un NAS.</td></tr>
+<tr><td>Notificaciones</td><td>Avisos de vigilancia de registros y avisos cuando termina un comando largo.</td></tr>
 </table>
-<p class="muted">Si lo rechazaste, cámbialo en <b>Ajustes del Sistema › Privacidad y seguridad › Automatización</b>.</p>
+<p class="muted">Si lo rechazaste, cámbialo en <b>Ajustes del Sistema › Privacidad y seguridad</b>. Moorly no controla el Finder ni otras apps.</p>
 
 <h2 id="pro">Gratis y Pro</h2>
-<p>La versión gratuita incluye todas las funciones con una conexión de cada tipo (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), una carpeta local, una vigilancia de registros y una bóveda de Cryptomator. Una compra única dentro de la app, <b>Moorly Pro</b>, elimina estos límites: conexiones, carpetas locales, vigilancias de registros y bóvedas ilimitadas.</p>
+<p>La versión gratuita incluye una conexión de cada tipo (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), una carpeta local, una vigilancia de registros, una bóveda de Cryptomator y un panel de terminal, con todas las funciones excepto el reenvío de puertos. Una compra única dentro de la app, <b>Moorly Pro</b>, elimina estos límites: conexiones, carpetas locales, vigilancias de registros, bóvedas y terminales ilimitados, además del reenvío de puertos.</p>
 
 <h2 id="faq">Preguntas frecuentes</h2>
 <h3>Al guardar una conexión de OneDrive aparece “Esta cuenta no tiene OneDrive”</h3>
@@ -172,7 +187,7 @@ También puede trabajar con carpetas que ya están en tu Mac, como iCloud Drive 
 <h3>Aparece un aviso (⚠︎) en la lista</h3>
 <p>No se ha podido acceder al servidor o tu sesión ha caducado. Elige <b>…</b> › <b>Reintentar</b> en el panel, o haz clic en el aviso para volver a iniciar sesión.</p>
 <h3>Las carpetas que abro en el Finder no aparecen en Recientes</h3>
-<p>Asegúrate de que el control del Finder está permitido (consulta <a href="#permissions">Permisos</a>). Si el panel muestra un aviso naranja, haz clic en <b>Abrir ajustes de Automatización…</b>.</p>
+<p>En Recientes solo aparecen las carpetas que abres en el Finder dentro de los servidores conectados con Moorly; otras carpetas del Mac no se registran. Si falta una carpeta del servidor que abriste, cierra el panel y vuelve a abrirlo.</p>
 <h3>No hay elementos de Moorly en el menú de función rápida</h3>
 <p>Solo aparecen dentro de los servidores montados con Moorly, no en carpetas locales como iCloud Drive.</p>
 <h3>Falla SFTP a través de un host de salto</h3>

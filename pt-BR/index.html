@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Primeiros passos</a><a href="#panel">Painel da barra de menus</a><a href="#drop">Arrastar para enviar</a><a href="#local">Pastas locais</a>
-<a href="#context">Menu de atalhos do Finder</a><a href="#vault">Cofres</a><a href="#search">Busca de arquivos</a><a href="#logs">Logs ao vivo</a><a href="#terminal">Terminal</a>
+<a href="#context">Menu de atalhos do Finder</a><a href="#vault">Cofres</a><a href="#search">Busca de arquivos</a><a href="#logs">Logs ao vivo</a><a href="#terminal">Terminal</a><a href="#ai">Acesso por IA</a>
 <a href="#permissions">Permissões</a><a href="#pro">Gratuito e Pro</a><a href="#faq">Perguntas frequentes</a><a href="#contact">Contato</a>
 </nav>
 
@@ -49,7 +49,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <li><b>Frequentes</b> lista as pastas que você abriu pelo menos duas vezes nos últimos 30 dias, das mais abertas para as menos abertas. Defina quantas mostrar por servidor em <b>Ajustes › Barra de Menus</b>.</li>
 <li>As pastas abertas pelo Moorly mantêm o histórico, então o botão ◀ (Voltar) do Finder e <kbd>⌘↑</kbd> levam você à pasta que as contém.</li>
 <li class="li-transfers"><b>Transferências</b>: clique em ⇅ no topo do painel (ou em <b>Transferências…</b> no menu de contexto) para ver envios e downloads, com progresso, motivo das falhas, <b>Tentar Novamente</b> e <b>Pausar</b> por servidor. As transferências concluídas somem após o período definido em <b>Ajustes › Geral › Manter transferências concluídas por</b> (1 dia por padrão); as que falharam ficam por até 7 dias.</li>
-<li class="li-foldersync"><b>Sincronização de Pastas</b>: no menu <b>…</b> de um servidor ou em <b>Sincronização de Pastas…</b> no menu de contexto, compare uma pasta do Mac com uma do servidor e transfira só o que mudou. <b>Comparar</b> mostra antes uma prévia; arquivos alterados à parte no destino aparecem como conflito em vez de serem sobrescritos. No Finder, clique com a tecla Control em uma pasta de um servidor montado › <b>Moorly: Sincronizar Esta Pasta…</b> para abrir com o servidor e a pasta já preenchidos; basta escolher a pasta do Mac. Também pelo botão <b>Sincronizar</b> na parte de baixo do painel.</li>
+<li class="li-foldersync"><b>Sincronização de Pastas</b>: no menu <b>…</b> de um servidor ou em <b>Sincronização de Pastas…</b> no menu de contexto, compare uma pasta do Mac com uma do servidor e transfira só o que mudou. <b>Comparar</b> mostra antes uma prévia; arquivos alterados à parte no destino aparecem como conflito em vez de serem sobrescritos. No Finder, clique com a tecla Control em uma pasta de um servidor montado › <b>Moorly: Sincronizar Esta Pasta…</b> para abrir com o servidor e a pasta já preenchidos; basta escolher a pasta do Mac. Também pelo botão <b>Sincronizar</b> na parte de baixo do painel. O modo <b>Espelhar</b> só apaga arquivos que já foram sincronizados juntos antes. Na primeira sincronização, os arquivos que existem só no destino são mantidos e listados como “Mantidos”, e o destino é verificado de novo logo antes de qualquer alteração. Em cada tarefa, você escolhe se maiúsculas e minúsculas fazem diferença nos nomes.</li>
 </ul>
 
 <h3 id="groups">Muitos servidores: árvore e abas</h3>
@@ -143,24 +143,39 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 </ul>
 <div class="tip">No SFTP, o Moorly usa <code>tail -F</code> no servidor, então as linhas aparecem quase imediatamente. Em contas que não podem executar comandos e em outros tipos de servidor, o Moorly lê os dados novos a cada 1,5 segundo.</div>
 
-<h2 id="terminal">Terminal (iTerm2 · Terminal)</h2>
+<h2 id="terminal">Terminal</h2>
 <ul>
-<li>Clique com a tecla Control pressionada em um servidor SFTP na lista de conexões › <b>Abrir no iTerm2</b> (ou <b>…</b> no painel). Escolha o app em <b>Ajustes › Terminal</b>.</li>
-<li><b>Configurar Acesso sem Senha…</b> cria uma chave SSH para este Mac (padrão <code>~/.ssh/moorly_ed25519</code>) e adiciona uma linha de chave pública a <code>~/.ssh/authorized_keys</code> no servidor. Depois disso, o terminal não pede mais a senha.</li>
+<li><b>Abrir</b>: clique no botão <b>&gt;_</b> na linha de um servidor SSH no painel da barra de menus, ou pressione <b>⌘K</b> (Conexão rápida) em uma janela de terminal. O Moorly se conecta com a senha, a chave e o host intermediário salvos. A versão gratuita permite um painel de terminal por vez.</li>
+<li><b>Abas e painéis divididos</b>: ⌘T (nova aba na pasta atual), ⌘D (dividir à direita), ⇧⌘D (dividir para baixo). Mantenha um painel pressionado por cerca de meio segundo e arraste-o até a borda de outro painel ou para outra aba ou janela. <b>… › Mover Painel para Outra Aba</b> também funciona; a conexão continua aberta.</li>
+<li><b>Lista de Arquivos</b> (⇧⌘B): acompanha a pasta atual do shell. Clique duas vezes para abrir; arraste para o Finder para baixar.</li>
+<li><b>Soltar arquivos</b>: solte arquivos do Finder no terminal para enviá-los à pasta atual do shell. Se você usou <code>ssh</code> dentro do terminal para entrar em outro servidor, os arquivos vão para esse servidor; se o Moorly ainda não o conhece, adicione a conexão e o envio continua.</li>
+<li><b>Manter sessões ativas</b>: na lista de servidores do terminal, clique no servidor com a tecla Control pressionada › <b>Ajustes de Início…</b> e ative. O terminal se conecta a uma sessão tmux no servidor; assim, ao reconectar ou reabrir o app, você volta à mesma tela.</li>
+<li><b>Encaminhamento de porta</b> (Pro): <b>… › Encaminhamento de Porta…</b> liga uma porta do servidor (por exemplo, um banco de dados na 5432) a uma porta <code>localhost</code> deste Mac.</li>
+<li><b>Notas do servidor</b>: o campo <b>Nota</b> no editor de conexão. A primeira linha aparece acima do terminal e na lista da barra de menus, e é sincronizada com seus outros Macs. Não escreva senhas ali.</li>
+<li><b>Terminal deste Mac</b>: um app da App Store não pode iniciar um shell neste Mac diretamente, então o Moorly se conecta a este Mac (127.0.0.1) pelo <b>Início de Sessão Remoto</b> do macOS (Ajustes do Sistema › Geral › Compartilhamento). Siga a configuração, feita uma única vez.</li>
+<li><b>Ajustes › Terminal</b>: temas e fontes, importação do iTerm2, fonte de entrada, um atalho global e mais. Você também pode abrir os servidores no iTerm2 ou no Terminal (o Moorly copia o comando ssh para você colar).</li>
+<li><b>Configurar Acesso sem Senha…</b> cria uma chave SSH para este Mac (padrão <code>~/.ssh/moorly_ed25519</code>) e adiciona uma linha de chave pública a <code>~/.ssh/authorized_keys</code> no servidor, para que outras ferramentas, como o iTerm2 ou o Claude Code, também possam entrar sem senha.</li>
+</ul>
+
+<h2 id="ai">Acesso por IA (MCP)</h2>
+<ul>
+<li>Ative em <b>Ajustes › IA</b> para permitir que ferramentas de IA como Claude Code, Claude Desktop ou Cursor leiam arquivos e executem comandos nos servidores salvos no Moorly. Vem desativado por padrão.</li>
+<li>O Moorly só aceita conexões deste Mac (127.0.0.1) e exige o token mostrado nessa tela. Copie o comando de configuração da sua ferramenta na mesma tela.</li>
+<li>Escolha <b>Desativado · Somente leitura · Perguntar antes · Total</b> para cada servidor (padrão: Desativado). Com “Perguntar antes”, cada gravação ou comando mostra uma confirmação no Moorly. Se o servidor tiver uma nota, a IA a lê primeiro.</li>
+<li>O registro na mesma tela mostra o que a IA fez. As senhas nunca são passadas para a IA.</li>
 </ul>
 
 <h2 id="permissions">Permissões — por que o macOS pergunta?</h2>
 <table>
 <tr><th>O que o macOS pergunta</th><th>Por quê</th></tr>
-<tr><td>“Moorly deseja controlar o Finder”</td><td>Para registrar as pastas recentes e frequentes, o Moorly verifica qual pasta a janela do Finder em primeiro plano está mostrando — somente enquanto o Finder está em primeiro plano, e ele nunca mexe nos seus arquivos. Para desativar: <b>Ajustes › Barra de Menus › Lembrar pastas abertas no Finder</b></td></tr>
-<tr><td>“Moorly deseja controlar o iTerm2 (Terminal)”</td><td>Para enviar um comando <code>ssh</code> quando você abre um servidor no terminal.</td></tr>
-<tr><td>Um seletor de pastas</td><td>Você escolhe exatamente quais pastas o Moorly pode usar, como pastas locais ou onde salvar uma chave SSH.</td></tr>
-<tr><td>Notificações</td><td>Alertas do monitoramento de logs.</td></tr>
+<tr><td>Um seletor de pastas</td><td>Você escolhe exatamente quais pastas o Moorly pode usar, como pastas locais, onde salvar arquivos ou onde salvar uma chave SSH.</td></tr>
+<tr><td>Rede Local</td><td>Solicitado quando você se conecta a um servidor da sua própria rede, como um NAS.</td></tr>
+<tr><td>Notificações</td><td>Alertas do monitoramento de logs e alertas quando um comando longo termina.</td></tr>
 </table>
-<p class="muted">Se você recusou, altere em <b>Ajustes do Sistema › Privacidade e Segurança › Automação</b>.</p>
+<p class="muted">Se você recusou, altere em <b>Ajustes do Sistema › Privacidade e Segurança</b>. O Moorly não controla o Finder nem outros apps.</p>
 
 <h2 id="pro">Gratuito e Pro</h2>
-<p>A versão gratuita inclui todos os recursos, com uma conexão de cada tipo (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), uma pasta local, um monitoramento de log e um cofre do Cryptomator. Uma compra única do <b>Moorly Pro</b> dentro do app remove esses limites: conexões, pastas locais, monitoramentos de log e cofres ilimitados.</p>
+<p>A versão gratuita inclui uma conexão de cada tipo (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), uma pasta local, um monitoramento de log, um cofre do Cryptomator e um painel de terminal, com todos os recursos exceto o encaminhamento de porta. Uma compra única do <b>Moorly Pro</b> dentro do app remove esses limites: conexões, pastas locais, monitoramentos de log, cofres e terminais ilimitados, além do encaminhamento de porta.</p>
 
 <h2 id="faq">Perguntas frequentes</h2>
 <h3>Ao salvar uma conexão do OneDrive, aparece “Esta conta não tem um OneDrive”</h3>
@@ -172,7 +187,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <h3>Aparece um aviso (⚠︎) na lista</h3>
 <p>Não foi possível acessar o servidor ou a sua sessão expirou. Escolha <b>…</b> › <b>Tentar Novamente</b> no painel ou clique no aviso para iniciar sessão novamente.</p>
 <h3>As pastas que abro no Finder não aparecem em Recentes</h3>
-<p>Verifique se o controle do Finder está permitido (consulte <a href="#permissions">Permissões</a>). Se o painel mostrar um aviso laranja, clique em <b>Abrir Ajustes de Automação…</b>.</p>
+<p>Em Recentes aparecem só as pastas que você abre no Finder dentro dos servidores conectados pelo Moorly; outras pastas do Mac não são registradas. Se uma pasta do servidor que você abriu não aparecer, feche e abra o painel de novo.</p>
 <h3>Não há itens do Moorly no menu de atalhos</h3>
 <p>Eles aparecem somente dentro de servidores montados com o Moorly, não em pastas locais como o iCloud Drive.</p>
 <h3>O SFTP por um host intermediário falha</h3>

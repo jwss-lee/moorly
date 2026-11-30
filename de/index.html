@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Erste Schritte</a><a href="#panel">Bereich in der Menüleiste</a><a href="#drop">Hochladen per Drag &amp; Drop</a><a href="#local">Lokale Ordner</a>
-<a href="#context">Kontextmenü im Finder</a><a href="#vault">Tresore</a><a href="#search">Dateisuche</a><a href="#logs">Live-Logs</a><a href="#terminal">Terminal</a>
+<a href="#context">Kontextmenü im Finder</a><a href="#vault">Tresore</a><a href="#search">Dateisuche</a><a href="#logs">Live-Logs</a><a href="#terminal">Terminal</a><a href="#ai">KI-Zugriff</a>
 <a href="#permissions">Berechtigungen</a><a href="#pro">Gratis und Pro</a><a href="#faq">Häufige Fragen</a><a href="#contact">Kontakt</a>
 </nav>
 
@@ -49,7 +49,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <li><b>Häufig</b> listet Ordner auf, die Sie in den letzten 30 Tagen mindestens zweimal geöffnet haben – die am häufigsten geöffneten zuerst. Wie viele pro Server angezeigt werden, legen Sie unter <b>Einstellungen › Menüleiste</b> fest.</li>
 <li>Von Moorly geöffnete Ordner behalten ihren Verlauf, sodass Sie mit ◀ (Zurück) und <kbd>⌘↑</kbd> im Finder zum übergeordneten Ordner gelangen.</li>
 <li class="li-transfers"><b>Übertragungen</b>: Klicke oben im Bereich auf ⇅ (oder im Kontextmenü auf <b>Übertragungen …</b>), um Up- und Downloads mit Fortschritt, Fehlergrund, <b>Erneut versuchen</b> und <b>Anhalten</b> pro Server zu sehen. Abgeschlossene Übertragungen verschwinden nach dem Zeitraum unter <b>Einstellungen › Allgemein › Abgeschlossene Übertragungen behalten für</b> (standardmäßig 1 Tag); fehlgeschlagene bleiben bis zu 7 Tage.</li>
-<li class="li-foldersync"><b>Ordner-Synchronisierung</b>: Über das <b>…</b>-Menü eines Servers oder <b>Ordner-Synchronisierung …</b> im Kontextmenü vergleichst du einen Mac-Ordner mit einem Serverordner und überträgst nur Geändertes. <b>Vergleichen</b> zeigt zuerst eine Vorschau; auf der Zielseite separat geänderte Dateien werden als Konflikt gemeldet statt überschrieben. Klicke im Finder bei gedrückter Ctrl-Taste auf einen Ordner eines eingebundenen Servers › <b>Moorly: Diesen Ordner synchronisieren …</b>, um sie mit ausgefülltem Server und Serverordner zu öffnen – du wählst nur noch den Mac-Ordner. Auch über die Taste <b>Synchronisieren</b> unten im Panel.</li>
+<li class="li-foldersync"><b>Ordner-Synchronisierung</b>: Über das <b>…</b>-Menü eines Servers oder <b>Ordner-Synchronisierung …</b> im Kontextmenü vergleichst du einen Mac-Ordner mit einem Serverordner und überträgst nur Geändertes. <b>Vergleichen</b> zeigt zuerst eine Vorschau; auf der Zielseite separat geänderte Dateien werden als Konflikt gemeldet statt überschrieben. Klicke im Finder bei gedrückter Ctrl-Taste auf einen Ordner eines eingebundenen Servers › <b>Moorly: Diesen Ordner synchronisieren …</b>, um sie mit ausgefülltem Server und Serverordner zu öffnen – du wählst nur noch den Mac-Ordner. Auch über die Taste <b>Synchronisieren</b> unten im Panel. Der Modus <b>Spiegeln</b> löscht nur Dateien, die zuvor schon gemeinsam synchronisiert wurden. Bei der ersten Synchronisierung bleiben Dateien, die nur auf der Zielseite vorhanden sind, erhalten und werden als „Behalten“ aufgeführt; unmittelbar vor jeder Änderung wird die Zielseite erneut geprüft. Für jeden Auftrag legen Sie fest, ob die Groß-/Kleinschreibung in Namen berücksichtigt wird.</li>
 </ul>
 
 <h3 id="groups">Viele Server: Baum und Tabs</h3>
@@ -143,24 +143,39 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 </ul>
 <div class="tip">Bei SFTP verwendet Moorly <code>tail -F</code> auf dem Server, sodass neue Zeilen fast sofort erscheinen. Bei Accounts, die keine Befehle ausführen dürfen, und bei anderen Servertypen liest Moorly alle 1,5 Sekunden neue Daten.</div>
 
-<h2 id="terminal">Terminal (iTerm2 · Terminal)</h2>
+<h2 id="terminal">Terminal</h2>
 <ul>
-<li>Klicken Sie in der Verbindungsliste bei gedrückter Taste „ctrl“ auf einen SFTP-Server › <b>In iTerm2 öffnen</b> (oder <b>…</b> im Bereich). Die App wählen Sie unter <b>Einstellungen › Terminal</b> aus.</li>
-<li><b>Anmeldung ohne Passwort einrichten …</b> erstellt einen SSH-Schlüssel für diesen Mac (standardmäßig <code>~/.ssh/moorly_ed25519</code>) und fügt eine Zeile mit dem öffentlichen Schlüssel zu <code>~/.ssh/authorized_keys</code> auf dem Server hinzu. Danach fragt das Terminal nicht mehr nach einem Passwort.</li>
+<li><b>Öffnen</b>: Klicken Sie im Bereich in der Menüleiste in der Zeile eines SSH-Servers auf die Taste <b>&gt;_</b> oder drücken Sie in einem Terminalfenster <b>⌘K</b> (Schnellverbindung). Moorly verbindet sich mit dem gesicherten Passwort, Schlüssel und Sprunghost. In der Gratisversion ist jeweils ein Terminalbereich möglich.</li>
+<li><b>Tabs und geteilte Bereiche</b>: ⌘T (neuer Tab im aktuellen Ordner), ⌘D (rechts teilen), ⇧⌘D (unten teilen). Halten Sie einen Bereich etwa eine halbe Sekunde gedrückt und ziehen Sie ihn an den Rand eines anderen Bereichs oder in einen anderen Tab oder ein anderes Fenster. Auch <b>… › Bereich in anderen Tab verschieben</b> funktioniert; die Verbindung bleibt dabei bestehen.</li>
+<li><b>Dateiliste</b> (⇧⌘B): folgt dem aktuellen Ordner der Shell. Zum Öffnen doppelklicken; zum Laden in den Finder ziehen.</li>
+<li><b>Dateien ablegen</b>: Legen Sie Dateien aus dem Finder auf dem Terminal ab, um sie in den aktuellen Ordner der Shell hochzuladen. Haben Sie sich im Terminal per <code>ssh</code> mit einem anderen Server verbunden, landen die Dateien auf diesem Server; kennt Moorly ihn noch nicht, fügen Sie die Verbindung hinzu, und der Upload wird fortgesetzt.</li>
+<li><b>Sitzungen aufrechterhalten</b>: Klicken Sie in der Serverliste des Terminals bei gedrückter Taste „ctrl“ auf den Server › <b>Starteinstellungen …</b> und aktivieren Sie die Option. Das Terminal verbindet sich dann mit einer tmux-Sitzung auf dem Server, sodass Sie nach erneutem Verbinden oder einem Neustart der App wieder denselben Bildschirm vorfinden.</li>
+<li><b>Port-Weiterleitung</b> (Pro): <b>… › Port-Weiterleitung …</b> verbindet einen Port des Servers (etwa eine Datenbank auf 5432) mit einem <code>localhost</code>-Port auf diesem Mac.</li>
+<li><b>Servernotizen</b>: das Feld <b>Notiz</b> im Verbindungseditor. Die erste Zeile erscheint über dem Terminal und in der Liste in der Menüleiste und wird mit Ihren anderen Macs synchronisiert. Schreiben Sie dort keine Passwörter hinein.</li>
+<li><b>Terminal dieses Mac</b>: Eine App aus dem App Store kann auf diesem Mac nicht direkt eine Shell starten. Daher verbindet sich Moorly über die macOS-Funktion <b>Entfernte Anmeldung</b> (Systemeinstellungen › Allgemein › Teilen) mit diesem Mac (127.0.0.1). Folgen Sie der einmaligen Einrichtung.</li>
+<li><b>Einstellungen › Terminal</b>: Themen und Schriften, iTerm2-Import, Eingabequelle, ein globaler Kurzbefehl und mehr. Sie können Server stattdessen auch in iTerm2 oder Terminal öffnen (Moorly kopiert den ssh-Befehl, den Sie dann einsetzen).</li>
+<li><b>Anmeldung ohne Passwort einrichten …</b> erstellt einen SSH-Schlüssel für diesen Mac (standardmäßig <code>~/.ssh/moorly_ed25519</code>) und fügt eine Zeile mit dem öffentlichen Schlüssel zu <code>~/.ssh/authorized_keys</code> auf dem Server hinzu. So können sich auch andere Programme wie iTerm2 oder Claude Code ohne Passwort anmelden.</li>
+</ul>
+
+<h2 id="ai">KI-Zugriff (MCP)</h2>
+<ul>
+<li>Aktivieren Sie ihn unter <b>Einstellungen › KI</b>, damit KI-Programme wie Claude Code, Claude Desktop oder Cursor Dateien lesen und Befehle auf den in Moorly gesicherten Servern ausführen können. Standardmäßig ist er deaktiviert.</li>
+<li>Moorly nimmt Verbindungen nur von diesem Mac (127.0.0.1) an und verlangt das dort angezeigte Token. Den Einrichtungsbefehl für Ihr Programm kopieren Sie in derselben Ansicht.</li>
+<li>Wählen Sie für jeden Server <b>Aus · Nur lesen · Vorher fragen · Voll</b> (Standard: Aus). Bei „Vorher fragen“ zeigt Moorly vor jedem Schreibvorgang und jedem Befehl eine Bestätigung an. Hat ein Server eine Notiz, liest die KI sie zuerst.</li>
+<li>Im Protokoll in derselben Ansicht sehen Sie, was die KI getan hat. Passwörter werden nie an die KI weitergegeben.</li>
 </ul>
 
 <h2 id="permissions">Berechtigungen – warum fragt macOS?</h2>
 <table>
 <tr><th>Was macOS fragt</th><th>Grund</th></tr>
-<tr><td>„Moorly möchte Finder steuern“</td><td>Um zuletzt und häufig benutzte Ordner zu erfassen, prüft Moorly, welchen Ordner das vorderste Finder-Fenster anzeigt – nur, solange der Finder im Vordergrund ist, und ohne jemals Ihre Dateien zu verändern. Deaktivieren: <b>Einstellungen › Menüleiste › In Finder geöffnete Ordner merken</b></td></tr>
-<tr><td>„Moorly möchte iTerm2 (Terminal) steuern“</td><td>Um einen <code>ssh</code>-Befehl zu senden, wenn Sie einen Server im Terminal öffnen.</td></tr>
-<tr><td>Eine Ordnerauswahl</td><td>Sie legen genau fest, welche Ordner Moorly verwenden darf, etwa lokale Ordner oder den Speicherort eines SSH-Schlüssels.</td></tr>
-<tr><td>Mitteilungen</td><td>Hinweise der Log-Überwachung.</td></tr>
+<tr><td>Eine Ordnerauswahl</td><td>Sie legen genau fest, welche Ordner Moorly verwenden darf, etwa lokale Ordner, den Speicherort für Dateien oder den Speicherort eines SSH-Schlüssels.</td></tr>
+<tr><td>Lokales Netzwerk</td><td>Wird abgefragt, wenn Sie sich mit einem Server in Ihrem eigenen Netzwerk verbinden, etwa einem NAS.</td></tr>
+<tr><td>Mitteilungen</td><td>Hinweise der Log-Überwachung und Hinweise, wenn ein langer Befehl beendet ist.</td></tr>
 </table>
-<p class="muted">Wenn Sie abgelehnt haben, ändern Sie dies unter <b>Systemeinstellungen › Datenschutz &amp; Sicherheit › Automation</b>.</p>
+<p class="muted">Wenn Sie abgelehnt haben, ändern Sie dies unter <b>Systemeinstellungen › Datenschutz &amp; Sicherheit</b>. Moorly steuert weder den Finder noch andere Apps.</p>
 
 <h2 id="pro">Gratis und Pro</h2>
-<p>Die Gratisversion enthält alle Funktionen mit je einer Verbindung pro Typ (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), einem lokalen Ordner, einer Log-Überwachung und einem Cryptomator-Tresor. Ein einmaliger In-App-Kauf von <b>Moorly Pro</b> hebt diese Beschränkungen auf: unbegrenzt viele Verbindungen, lokale Ordner, Log-Überwachungen und Tresore.</p>
+<p>Die Gratisversion enthält je eine Verbindung pro Typ (SFTP, FTP, WebDAV, S3, OneDrive, Dropbox), einen lokalen Ordner, eine Log-Überwachung, einen Cryptomator-Tresor und einen Terminalbereich – mit allen Funktionen außer der Port-Weiterleitung. Ein einmaliger In-App-Kauf von <b>Moorly Pro</b> hebt diese Beschränkungen auf: unbegrenzt viele Verbindungen, lokale Ordner, Log-Überwachungen, Tresore und Terminals, dazu die Port-Weiterleitung.</p>
 
 <h2 id="faq">Häufige Fragen</h2>
 <h3>Beim Sichern einer OneDrive-Verbindung erscheint „Dieser Account hat kein OneDrive“</h3>
@@ -172,7 +187,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <h3>In der Liste erscheint eine Warnung (⚠︎)</h3>
 <p>Der Server war nicht erreichbar oder Ihre Anmeldung ist abgelaufen. Wählen Sie im Bereich <b>…</b> › <b>Erneut versuchen</b> oder klicken Sie auf die Warnung, um sich erneut anzumelden.</p>
 <h3>Im Finder geöffnete Ordner erscheinen nicht unter „Zuletzt“</h3>
-<p>Stellen Sie sicher, dass die Steuerung des Finder erlaubt ist (siehe <a href="#permissions">Berechtigungen</a>). Zeigt der Bereich einen orangefarbenen Hinweis an, klicken Sie auf <b>Automation-Einstellungen öffnen …</b>.</p>
+<p>Unter „Zuletzt“ erscheinen nur Ordner, die Sie im Finder innerhalb der mit Moorly verbundenen Server öffnen; andere Ordner auf Ihrem Mac werden nicht erfasst. Fehlt ein geöffneter Serverordner, schließen Sie das Panel und öffnen Sie es erneut.</p>
 <h3>Im Kontextmenü gibt es keine Moorly-Objekte</h3>
 <p>Sie erscheinen nur auf Servern, die mit Moorly eingebunden sind, nicht in lokalen Ordnern wie iCloud Drive.</p>
 <h3>SFTP über einen Sprunghost schlägt fehl</h3>
