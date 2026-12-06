@@ -28,28 +28,28 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <li>Klicken Sie auf <b>+</b> (<kbd>⌘N</kbd>) und wählen Sie einen Dienst aus.</li>
 <li><b>Server (SFTP, FTP, WebDAV, S3):</b> Geben Sie die Adresse, den Benutzernamen und das Passwort oder den Schlüssel ein und klicken Sie dann auf <b>Verbindung testen und sichern</b>.<br>
 <b>Cloud-Dienste (OneDrive, Dropbox):</b> Klicken Sie auf <b>Mit Microsoft (bzw. Dropbox) anmelden …</b>. Die Anmeldeseite wird in Ihrem Browser geöffnet. Nachdem Sie sich angemeldet und den Zugriff erlaubt haben, klicken Sie auf <b>Öffnen</b>, wenn der Browser fragt, ob Moorly geöffnet werden soll. Überprüfen Sie dann den Namen und klicken Sie auf <b>Sichern</b>.</li>
-<li>Klicken Sie in der Liste auf <b>Einbinden</b>. Die Verbindung wird in der Seitenleiste des Finder unter <b>Orte</b> angezeigt.</li>
+<li>Klicken Sie in der Liste auf <b>Verbinden</b>. Die Verbindung wird in der Seitenleiste des Finder unter <b>Orte</b> angezeigt.</li>
 </ol>
 <div class="tip edit-conn"><b>Server-Einstellungen ändern</b>: Klicken Sie im Menüleisten-Panel beim Server auf <b>⋯ › Verbindung bearbeiten …</b>. Im Verbindungsfenster wählen Sie den Server und klicken unten auf <b>✏️</b> (⌘E) oder wählen per Rechtsklick <b>Bearbeiten …</b>. Sie können auch in jeder Serverzeile des Verbindungsfensters auf <b>Bearbeiten</b> klicken. Dort lässt sich auch der <b>Name im Finder</b> ändern (das Präfix „Moorly-“ fügt macOS hinzu, es kann nicht geändert werden).</div>
-<div class="tip import-other"><b>Umstieg von einer anderen App</b>: Wähle unter „Verbindungen verwalten“ <b>⋯ › Aus anderen Apps importieren</b>, um deine Serverliste aus FileZilla, Cyberduck oder Mountain Duck, Transmit oder <code>~/.ssh/config</code> auf einmal zu übernehmen. SFTP-Server werden beim ersten Aktivieren geprüft.</div>
-<div class="tip icloud-sync"><b>Mehrere Macs</b>: Aktiviere <b>Einstellungen › iCloud</b>, dann erscheint deine Serverliste auf deinen anderen Macs mit demselben Apple Account. Für Passwörter aktiviere zusätzlich <b>Auch Passwörter und Anmeldedaten synchronisieren</b>. Jeder Mac aktiviert separat.</div>
+<div class="tip import-other"><b>Umstieg von einer anderen App</b>: Wähle unter „Verbindungen verwalten“ <b>⋯ › Aus anderen Apps importieren</b>, um deine Serverliste aus FileZilla, Cyberduck oder Mountain Duck, Transmit oder <code>~/.ssh/config</code> auf einmal zu übernehmen. SFTP-Server werden beim ersten Verbinden geprüft.</div>
+<div class="tip icloud-sync"><b>Mehrere Macs</b>: Aktiviere <b>Einstellungen › iCloud</b>, dann erscheint deine Serverliste auf deinen anderen Macs mit demselben Apple Account. Für Passwörter aktiviere zusätzlich <b>Auch Passwörter und Anmeldedaten synchronisieren</b>. Jeder Mac verbindet sich separat.</div>
 <div class="tip">Dateien werden beim Öffnen geladen und beim Sichern hochgeladen. Passwörter und Anmelde-Tokens werden ausschließlich im macOS-Schlüsselbund gespeichert.</div>
 <h3>Tipps für SFTP</h3>
 <ul>
 <li>Mit <b>Aus ~/.ssh/config importieren …</b> können Sie Ihre vorhandenen Host-Einstellungen übernehmen.</li>
 <li>Wenn die Verbindung über einen Sprunghost laufen muss, geben Sie ihn unter <b>Erweitert › Sprunghost</b> ein.</li>
-<li>Wenn Sie das Stammverzeichnis des Servers (<code>/</code>) einbinden, werden <code>/proc</code> und <code>/sys</code> ausgeblendet (dies sind virtuelle Ordner, die sich ständig ändern).</li>
+<li>Wenn Sie sich mit dem Stammverzeichnis des Servers (<code>/</code>) verbinden, werden <code>/proc</code> und <code>/sys</code> ausgeblendet (dies sind virtuelle Ordner, die sich ständig ändern).</li>
 </ul>
 
 <h2 id="panel">Bereich in der Menüleiste</h2>
 <p>Klicken Sie in der Menüleiste auf das Moorly-Symbol, um den Bereich zu öffnen. (Mit gedrückter Taste „ctrl“ oder <kbd>⌥</kbd> klicken öffnet ein Schnellmenü: Verbindungen, Dateien suchen, Übertragungen & Synchronisierung, Live-Log, Einstellungen, Hilfe und Beenden.)</p>
 <ul>
-<li><b>Server:</b> Der Punkt am Symbol zeigt den Status an – grün eingebunden, orange ein Problem, grau nicht eingebunden. Klicken Sie auf eine Zeile, um den zuletzt angezeigten Ordner zu öffnen. Unter <b>…</b> finden Sie „Auswerfen“, „Aktualisieren“, „Speicherbelegung analysieren“, „In Terminal öffnen“ und mehr.</li>
+<li><b>Server:</b> Der Punkt am Symbol zeigt den Status an – grün verbunden, orange ein Problem, grau nicht verbunden. Klicken Sie auf eine Zeile, um den zuletzt angezeigten Ordner zu öffnen. Unter <b>…</b> finden Sie „Trennen“, „Aktualisieren“, „Speicherbelegung analysieren“, „In Terminal öffnen“ und mehr.</li>
 <li><b>Ordner:</b> Für jeden Server <b>★ Favoriten · 🔥 Häufig · 🕘 Zuletzt</b>. Bewegen Sie den Zeiger auf einen Ordner und klicken Sie auf ☆, um ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen.</li>
 <li><b>Häufig</b> listet Ordner auf, die Sie in den letzten 30 Tagen mindestens zweimal geöffnet haben – die am häufigsten geöffneten zuerst. Wie viele pro Server angezeigt werden, legen Sie unter <b>Einstellungen › Menüleiste</b> fest.</li>
 <li>Von Moorly geöffnete Ordner behalten ihren Verlauf, sodass Sie mit ◀ (Zurück) und <kbd>⌘↑</kbd> im Finder zum übergeordneten Ordner gelangen.</li>
 <li class="li-transfers"><b>Übertragungen</b>: Klicke oben im Bereich auf ⇅ (oder im Kontextmenü auf <b>Übertragungen …</b>), um Up- und Downloads mit Fortschritt, Fehlergrund, <b>Erneut versuchen</b> und <b>Anhalten</b> pro Server zu sehen. Abgeschlossene Übertragungen verschwinden nach dem Zeitraum unter <b>Einstellungen › Allgemein › Abgeschlossene Übertragungen behalten für</b> (standardmäßig 1 Tag); fehlgeschlagene bleiben bis zu 7 Tage.</li>
-<li class="li-foldersync"><b>Ordner-Synchronisierung</b>: Über das <b>…</b>-Menü eines Servers oder <b>Ordner-Synchronisierung …</b> im Kontextmenü vergleichst du einen Mac-Ordner mit einem Serverordner und überträgst nur Geändertes. <b>Vergleichen</b> zeigt zuerst eine Vorschau; auf der Zielseite separat geänderte Dateien werden als Konflikt gemeldet statt überschrieben. Klicke im Finder bei gedrückter Ctrl-Taste auf einen Ordner eines eingebundenen Servers › <b>Moorly: Diesen Ordner synchronisieren …</b>, um sie mit ausgefülltem Server und Serverordner zu öffnen – du wählst nur noch den Mac-Ordner. Auch über die Taste <b>Synchronisieren</b> unten im Panel. Der Modus <b>Spiegeln</b> löscht nur Dateien, die zuvor schon gemeinsam synchronisiert wurden. Bei der ersten Synchronisierung bleiben Dateien, die nur auf der Zielseite vorhanden sind, erhalten und werden als „Behalten“ aufgeführt; unmittelbar vor jeder Änderung wird die Zielseite erneut geprüft. Für jeden Auftrag legen Sie fest, ob die Groß-/Kleinschreibung in Namen berücksichtigt wird.</li>
+<li class="li-foldersync"><b>Ordner-Synchronisierung</b>: Über das <b>…</b>-Menü eines Servers oder <b>Ordner-Synchronisierung …</b> im Kontextmenü vergleichst du einen Mac-Ordner mit einem Serverordner und überträgst nur Geändertes. <b>Vergleichen</b> zeigt zuerst eine Vorschau; auf der Zielseite separat geänderte Dateien werden als Konflikt gemeldet statt überschrieben. Klicke im Finder bei gedrückter Ctrl-Taste auf einen Ordner eines verbundenen Servers › <b>Moorly: Diesen Ordner synchronisieren …</b>, um sie mit ausgefülltem Server und Serverordner zu öffnen – du wählst nur noch den Mac-Ordner. Auch über die Taste <b>Synchronisieren</b> unten im Panel. Der Modus <b>Spiegeln</b> löscht nur Dateien, die zuvor schon gemeinsam synchronisiert wurden. Bei der ersten Synchronisierung bleiben Dateien, die nur auf der Zielseite vorhanden sind, erhalten und werden als „Behalten“ aufgeführt; unmittelbar vor jeder Änderung wird die Zielseite erneut geprüft. Für jeden Auftrag legen Sie fest, ob die Groß-/Kleinschreibung in Namen berücksichtigt wird.</li>
 </ul>
 
 <h3 id="groups">Viele Server: Baum und Tabs</h3>
@@ -85,7 +85,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <div class="tip">Für Google Drive wird der Ordner der Google Drive-App verwendet, Sie melden sich in Moorly also nicht bei Google an. Dateien, die noch nicht geladen wurden, werden trotzdem anhand ihres Namens gefunden.</div>
 
 <h2 id="context">Kontextmenü im Finder</h2>
-<p>Klicken Sie bei gedrückter Taste „ctrl“ auf eine Datei oder einen Ordner auf einem mit Moorly eingebundenen Server, um die Objekte <b>Moorly:</b> anzuzeigen.</p>
+<p>Klicken Sie bei gedrückter Taste „ctrl“ auf eine Datei oder einen Ordner auf einem mit Moorly verbundenen Server, um die Objekte <b>Moorly:</b> anzuzeigen.</p>
 <table>
 <tr><th>Objekt</th><th>Auswahl</th><th>Funktion</th></tr>
 <tr><td>Live-Log anzeigen</td><td>1 Datei</td><td>Das Log auf dem Server verfolgen, wie mit <code>tail -F</code></td></tr>
@@ -111,7 +111,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <li>Verborgen werden Namen und Inhalte. Anzahl der Dateien, ungefähre Größen und Änderungszeiten bleiben auf dem Server sichtbar.</li>
 <li>Serverseitiges Komprimieren, Freigabelinks und Live-Logs gibt es im Tresor nicht (der Server kann die Dateien nicht lesen).</li>
 <li>Unterstützt: Cryptomator-Tresorformate 7 und 8 mit AES-GCM (Standard seit Cryptomator 1.7) oder AES-CTR+HMAC (ältere Tresore). Mit älteren Cryptomator-Versionen erstellte Tresore funktionieren unverändert.</li>
-<li><b>Sperren</b>: im Panel beim Tresor auf <b>…</b> › <b>Tresor sperren</b>. Er wird ausgehängt und sein Schlüssel von diesem Mac entfernt; beim nächsten Öffnen wird nach dem Passwort gefragt. Unter <b>Einstellungen › Tresor</b> kannst du Tresore automatisch sperren, wenn der Bildschirm gesperrt wird oder der Mac in den Ruhezustand wechselt.</li>
+<li><b>Sperren</b>: im Panel beim Tresor auf <b>…</b> › <b>Tresor sperren</b>. Er wird getrennt und sein Schlüssel von diesem Mac entfernt; beim nächsten Öffnen wird nach dem Passwort gefragt. Unter <b>Einstellungen › Tresor</b> kannst du Tresore automatisch sperren, wenn der Bildschirm gesperrt wird oder der Mac in den Ruhezustand wechselt.</li>
 <li><b>Täglich erneut bestätigen</b>: Wähle beim Tresor <b>…</b> › <b>Erneut öffnen</b> › <b>Täglich sperren, mit Touch ID entsperren</b>. Er wird einen Tag nach dem Entsperren gesperrt und lässt sich danach per Fingerabdruck öffnen. Macs ohne Touch ID verwenden das Mac-Anmeldepasswort (oder die Apple Watch). Mit <b>mit Tresor-Passwort entsperren</b> wird jedes Mal nach dem Tresor-Passwort gefragt.</li>
 <li><b>Passwort ändern</b>: <b>…</b> › <b>Tresor-Passwort ändern …</b>. Dateien werden nicht neu verschlüsselt (nur die Tresor-Schlüsseldatei ändert sich), daher geht es sofort. Auch die Cryptomator-Apps verwenden dann das neue Passwort. Ist <b>Sicherung des alten Passworts löschen</b> aktiviert (Standard), öffnet das alte Passwort den Tresor nicht mehr; sonst bleibt eine Kopie (<code>masterkey.cryptomator.bkup</code>) auf dem Server, die sich mit dem alten Passwort öffnen lässt.</li>
 <li><b>Wiederherstellungsschlüssel</b>: wird beim Erstellen eines Tresors angezeigt (später: <b>…</b> › <b>Wiederherstellungsschlüssel anzeigen …</b>). Hast du das Passwort vergessen, wähle in <b>Tresor-Passwort ändern …</b> den <b>Wiederherstellungsschlüssel</b> und lege ein neues fest. Es ist ein Moorly-Schlüssel, anders als der Wort-Schlüssel der Cryptomator-Apps.</li>
@@ -181,7 +181,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <h3>Beim Sichern einer OneDrive-Verbindung erscheint „Dieser Account hat kein OneDrive“</h3>
 <p>Mit dem privaten Account wurde OneDrive noch nie geöffnet. Melden Sie sich einmal im Browser unter onedrive.live.com an und versuchen Sie es dann erneut. Geschäfts- oder Schul-Accounts benötigen eine Lizenz für OneDrive (Microsoft 365).</p>
 <h3>Ein Server erscheint nicht in der Finder-Seitenleiste</h3>
-<p>Klicke im Panel neben dem Server auf <b>…</b> › <b>In Finder-Seitenleiste anzeigen …</b>. Wähle im geöffneten Finder-Fenster, ohne etwas auszuwählen, <b>Ablage › Zur Seitenleiste hinzufügen</b>. Danach bleibt der Eintrag auch nach erneutem Einbinden erhalten. (Entfernst du einen Eintrag aus der Seitenleiste, merkt sich der Finder das und zeigt ihn nicht wieder an.)</p>
+<p>Klicke im Panel neben dem Server auf <b>…</b> › <b>In Finder-Seitenleiste anzeigen …</b>. Wähle im geöffneten Finder-Fenster, ohne etwas auszuwählen, <b>Ablage › Zur Seitenleiste hinzufügen</b>. Danach bleibt der Eintrag auch nach erneutem Verbinden erhalten. (Entfernst du einen Eintrag aus der Seitenleiste, merkt sich der Finder das und zeigt ihn nicht wieder an.)</p>
 <h3>Mein geschäftlicher Microsoft-Account wird blockiert („Administratorgenehmigung erforderlich“)</h3>
 <p>Ihre Organisation blockiert externe Apps. Bitten Sie Ihre Administratorin oder Ihren Administrator, Moorly zu genehmigen.</p>
 <h3>In der Liste erscheint eine Warnung (⚠︎)</h3>
@@ -189,7 +189,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <h3>Im Finder geöffnete Ordner erscheinen nicht unter „Zuletzt“</h3>
 <p>Unter „Zuletzt“ erscheinen nur Ordner, die Sie im Finder innerhalb der mit Moorly verbundenen Server öffnen; andere Ordner auf Ihrem Mac werden nicht erfasst. Fehlt ein geöffneter Serverordner, schließen Sie das Panel und öffnen Sie es erneut.</p>
 <h3>Im Kontextmenü gibt es keine Moorly-Objekte</h3>
-<p>Sie erscheinen nur auf Servern, die mit Moorly eingebunden sind, nicht in lokalen Ordnern wie iCloud Drive.</p>
+<p>Sie erscheinen nur auf Servern, die mit Moorly verbunden sind, nicht in lokalen Ordnern wie iCloud Drive.</p>
 <h3>SFTP über einen Sprunghost schlägt fehl</h3>
 <p>Der sshd des Sprunghosts muss TCP-Weiterleitung erlauben (<code>AllowTcpForwarding yes</code>, die Standardeinstellung). Geben Sie als Host die Adresse ein, wie sie vom Sprunghost aus erreichbar ist.</p>
 <h3>Ich erhalte keine Mitteilungen der Log-Überwachung</h3>

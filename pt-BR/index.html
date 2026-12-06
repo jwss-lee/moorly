@@ -28,28 +28,28 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <li>Clique em <b>+</b> (<kbd>⌘N</kbd>) e escolha um serviço.</li>
 <li><b>Servidores (SFTP, FTP, WebDAV, S3):</b> digite o endereço, o nome de usuário e a senha ou chave e clique em <b>Testar Conexão e Salvar</b>.<br>
 <b>Nuvens (OneDrive, Dropbox):</b> clique em <b>Iniciar Sessão com Microsoft (ou Dropbox)…</b>. A página de início de sessão é aberta no navegador. Depois de iniciar a sessão e permitir o acesso, clique em <b>Abrir</b> quando o navegador perguntar se deseja abrir o Moorly, verifique o nome e clique em <b>Salvar</b>.</li>
-<li>Clique em <b>Montar</b> na lista. A conexão aparece em <b>Localizações</b> na barra lateral do Finder.</li>
+<li>Clique em <b>Conectar</b> na lista. A conexão aparece em <b>Localizações</b> na barra lateral do Finder.</li>
 </ol>
 <div class="tip edit-conn"><b>Alterar os ajustes de um servidor</b>: no painel da barra de menus, clique em <b>⋯ › Editar Conexão…</b> do servidor. Na janela de conexões, selecione o servidor e clique no botão <b>✏️</b> embaixo (⌘E), ou clique com o botão direito › <b>Editar…</b>. Você também pode clicar no botão <b>Editar</b> em cada linha de servidor na janela de conexões. Ali também dá para mudar o <b>Nome no Finder</b> (o prefixo “Moorly-” é adicionado pelo macOS e não pode ser alterado).</div>
-<div class="tip import-other"><b>Vindo de outro app</b>: em Gerenciar conexões, escolha <b>⋯ › Importar de outros apps</b> para trazer de uma vez sua lista de servidores do FileZilla, Cyberduck ou Mountain Duck, Transmit ou <code>~/.ssh/config</code>. Servidores SFTP são verificados na primeira vez que você monta.</div>
-<div class="tip icloud-sync"><b>Vários Macs</b>: ative <b>Ajustes › iCloud</b> e sua lista de servidores aparece nos outros Macs com a mesma Conta Apple. Para enviar também as senhas, ative <b>Sincronizar também senhas e dados de login</b>. Cada Mac monta separadamente.</div>
+<div class="tip import-other"><b>Vindo de outro app</b>: em Gerenciar conexões, escolha <b>⋯ › Importar de outros apps</b> para trazer de uma vez sua lista de servidores do FileZilla, Cyberduck ou Mountain Duck, Transmit ou <code>~/.ssh/config</code>. Servidores SFTP são verificados na primeira vez que você se conecta a eles.</div>
+<div class="tip icloud-sync"><b>Vários Macs</b>: ative <b>Ajustes › iCloud</b> e sua lista de servidores aparece nos outros Macs com a mesma Conta Apple. Para enviar também as senhas, ative <b>Sincronizar também senhas e dados de login</b>. Cada Mac se conecta separadamente.</div>
 <div class="tip">Os arquivos são baixados quando você os abre e enviados quando você os salva. As senhas e os tokens de início de sessão são armazenados somente nas Chaves do macOS.</div>
 <h3>Dicas de SFTP</h3>
 <ul>
 <li>Use <b>Importar de ~/.ssh/config…</b> para reaproveitar os ajustes de host existentes.</li>
 <li>Se precisar passar por um host intermediário, digite-o em <b>Avançado › Host intermediário (jump host)</b>.</li>
-<li>Quando você monta a raiz do servidor (<code>/</code>), <code>/proc</code> e <code>/sys</code> ficam ocultas (são pastas virtuais que mudam constantemente).</li>
+<li>Quando você se conecta à raiz do servidor (<code>/</code>), <code>/proc</code> e <code>/sys</code> ficam ocultas (são pastas virtuais que mudam constantemente).</li>
 </ul>
 
 <h2 id="panel">Painel da barra de menus</h2>
 <p>Clique no ícone do Moorly na barra de menus para abrir o painel. (Clicar com a tecla Control ou <kbd>⌥</kbd> pressionada abre um menu rápido: conexões, buscar arquivos, transferências e sincronização, log ao vivo, ajustes, ajuda e encerrar.)</p>
 <ul>
-<li><b>Servidores:</b> o ponto em cada ícone mostra o estado — verde, montado; laranja, há um problema; cinza, não montado. Clique em uma linha para abrir a última pasta visualizada. <b>…</b> oferece Desmontar, Atualizar, Analisar Uso do Disco, Abrir no Terminal e mais.</li>
+<li><b>Servidores:</b> o ponto em cada ícone mostra o estado — verde, conectado; laranja, há um problema; cinza, não conectado. Clique em uma linha para abrir a última pasta visualizada. <b>…</b> oferece Desconectar, Atualizar, Analisar Uso do Disco, Abrir no Terminal e mais.</li>
 <li><b>Pastas:</b> para cada servidor, <b>★ Favoritos · 🔥 Frequentes · 🕘 Recentes</b>. Mantenha o cursor sobre uma pasta e clique em ☆ para adicioná-la ou removê-la dos favoritos.</li>
 <li><b>Frequentes</b> lista as pastas que você abriu pelo menos duas vezes nos últimos 30 dias, das mais abertas para as menos abertas. Defina quantas mostrar por servidor em <b>Ajustes › Barra de Menus</b>.</li>
 <li>As pastas abertas pelo Moorly mantêm o histórico, então o botão ◀ (Voltar) do Finder e <kbd>⌘↑</kbd> levam você à pasta que as contém.</li>
 <li class="li-transfers"><b>Transferências</b>: clique em ⇅ no topo do painel (ou em <b>Transferências…</b> no menu de contexto) para ver envios e downloads, com progresso, motivo das falhas, <b>Tentar Novamente</b> e <b>Pausar</b> por servidor. As transferências concluídas somem após o período definido em <b>Ajustes › Geral › Manter transferências concluídas por</b> (1 dia por padrão); as que falharam ficam por até 7 dias.</li>
-<li class="li-foldersync"><b>Sincronização de Pastas</b>: no menu <b>…</b> de um servidor ou em <b>Sincronização de Pastas…</b> no menu de contexto, compare uma pasta do Mac com uma do servidor e transfira só o que mudou. <b>Comparar</b> mostra antes uma prévia; arquivos alterados à parte no destino aparecem como conflito em vez de serem sobrescritos. No Finder, clique com a tecla Control em uma pasta de um servidor montado › <b>Moorly: Sincronizar Esta Pasta…</b> para abrir com o servidor e a pasta já preenchidos; basta escolher a pasta do Mac. Também pelo botão <b>Sincronizar</b> na parte de baixo do painel. O modo <b>Espelhar</b> só apaga arquivos que já foram sincronizados juntos antes. Na primeira sincronização, os arquivos que existem só no destino são mantidos e listados como “Mantidos”, e o destino é verificado de novo logo antes de qualquer alteração. Em cada tarefa, você escolhe se maiúsculas e minúsculas fazem diferença nos nomes.</li>
+<li class="li-foldersync"><b>Sincronização de Pastas</b>: no menu <b>…</b> de um servidor ou em <b>Sincronização de Pastas…</b> no menu de contexto, compare uma pasta do Mac com uma do servidor e transfira só o que mudou. <b>Comparar</b> mostra antes uma prévia; arquivos alterados à parte no destino aparecem como conflito em vez de serem sobrescritos. No Finder, clique com a tecla Control em uma pasta de um servidor conectado › <b>Moorly: Sincronizar Esta Pasta…</b> para abrir com o servidor e a pasta já preenchidos; basta escolher a pasta do Mac. Também pelo botão <b>Sincronizar</b> na parte de baixo do painel. O modo <b>Espelhar</b> só apaga arquivos que já foram sincronizados juntos antes. Na primeira sincronização, os arquivos que existem só no destino são mantidos e listados como “Mantidos”, e o destino é verificado de novo logo antes de qualquer alteração. Em cada tarefa, você escolhe se maiúsculas e minúsculas fazem diferença nos nomes.</li>
 </ul>
 
 <h3 id="groups">Muitos servidores: árvore e abas</h3>
@@ -85,7 +85,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <div class="tip">O Google Drive usa a pasta do app Google Drive, então você não precisa iniciar sessão no Google pelo Moorly. Arquivos que ainda não foram baixados também são encontrados pelo nome.</div>
 
 <h2 id="context">Menu de atalhos do Finder</h2>
-<p>Clique com a tecla Control pressionada em um arquivo ou pasta dentro de um servidor montado com o Moorly para ver os itens <b>Moorly:</b>.</p>
+<p>Clique com a tecla Control pressionada em um arquivo ou pasta dentro de um servidor conectado com o Moorly para ver os itens <b>Moorly:</b>.</p>
 <table>
 <tr><th>Item</th><th>Seleção</th><th>O que faz</th></tr>
 <tr><td>Mostrar Log ao Vivo</td><td>1 arquivo</td><td>Acompanha o log no servidor, como <code>tail -F</code></td></tr>
@@ -111,7 +111,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <li>Nomes e conteúdos ficam ocultos. A quantidade de arquivos, o tamanho aproximado e as datas de modificação continuam visíveis no servidor.</li>
 <li>Dentro de um cofre não há compactação no servidor, links de compartilhamento nem logs em tempo real (o servidor não consegue ler os arquivos).</li>
 <li>Compatível com: cofres do Cryptomator formatos 7 e 8, com AES-GCM (padrão desde o Cryptomator 1.7) ou AES-CTR+HMAC (cofres antigos). Cofres criados com versões antigas do Cryptomator abrem e funcionam como estão.</li>
-<li><b>Bloquear</b>: no painel, <b>…</b> ao lado do cofre › <b>Bloquear Cofre</b>. Ele é desmontado e a chave é removida deste Mac; a senha será pedida na próxima vez. Em <b>Ajustes › Cofre</b>, você pode bloquear os cofres automaticamente quando a tela for bloqueada ou o Mac entrar em repouso.</li>
+<li><b>Bloquear</b>: no painel, <b>…</b> ao lado do cofre › <b>Bloquear Cofre</b>. Ele é desconectado e a chave é removida deste Mac; a senha será pedida na próxima vez. Em <b>Ajustes › Cofre</b>, você pode bloquear os cofres automaticamente quando a tela for bloqueada ou o Mac entrar em repouso.</li>
 <li><b>Verificar de novo diariamente</b>: em um cofre, escolha <b>…</b> › <b>Ao reabrir</b> › <b>Bloquear diariamente e desbloquear com o Touch ID</b>. Ele é bloqueado um dia depois de desbloqueado e, na próxima vez, abre só com a sua digital. Em Macs sem Touch ID, é usada a senha de login do Mac (ou o Apple Watch). Com <b>desbloquear com a senha do cofre</b>, a senha do cofre é pedida toda vez.</li>
 <li><b>Alterar senha</b>: <b>…</b> › <b>Alterar Senha do Cofre…</b>. Os arquivos não são criptografados de novo (só o arquivo de chave muda), então é instantâneo. Os apps do Cryptomator também passam a usar a nova senha. Com <b>Apagar Backup da Senha Antiga</b> ativado (padrão), a senha antiga não abre mais o cofre; se desativar, fica no servidor uma cópia (<code>masterkey.cryptomator.bkup</code>) que abre com a senha antiga.</li>
 <li><b>Chave de recuperação</b>: aparece ao criar um cofre (depois: <b>…</b> › <b>Mostrar Chave de Recuperação…</b>). Se esquecer a senha, escolha <b>Chave de recuperação</b> em <b>Alterar Senha do Cofre…</b> para definir uma nova. É uma chave do Moorly, diferente da chave em palavras dos apps do Cryptomator.</li>
@@ -181,7 +181,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <h3>Ao salvar uma conexão do OneDrive, aparece “Esta conta não tem um OneDrive”</h3>
 <p>A conta pessoal nunca abriu o OneDrive. Inicie sessão uma vez em onedrive.live.com no navegador e tente novamente. Contas corporativas ou de estudante precisam de uma licença do OneDrive (Microsoft 365).</p>
 <h3>Um servidor não aparece na barra lateral do Finder</h3>
-<p>No painel, clique em <b>…</b> ao lado do servidor › <b>Mostrar na Barra Lateral do Finder…</b>. Na janela do Finder que abrir, sem nada selecionado, escolha <b>Arquivo › Adicionar à Barra Lateral</b>. Depois de adicionado, ele permanece mesmo ao montar de novo. (Se você remover um item da barra lateral, o Finder se lembra e não o mostra mais.)</p>
+<p>No painel, clique em <b>…</b> ao lado do servidor › <b>Mostrar na Barra Lateral do Finder…</b>. Na janela do Finder que abrir, sem nada selecionado, escolha <b>Arquivo › Adicionar à Barra Lateral</b>. Depois de adicionado, ele permanece mesmo ao conectar de novo. (Se você remover um item da barra lateral, o Finder se lembra e não o mostra mais.)</p>
 <h3>Minha conta Microsoft corporativa está bloqueada (“Aprovação do administrador necessária”)</h3>
 <p>Sua organização bloqueia apps externos. Peça ao administrador para aprovar o Moorly.</p>
 <h3>Aparece um aviso (⚠︎) na lista</h3>
@@ -189,7 +189,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <h3>As pastas que abro no Finder não aparecem em Recentes</h3>
 <p>Em Recentes aparecem só as pastas que você abre no Finder dentro dos servidores conectados pelo Moorly; outras pastas do Mac não são registradas. Se uma pasta do servidor que você abriu não aparecer, feche e abra o painel de novo.</p>
 <h3>Não há itens do Moorly no menu de atalhos</h3>
-<p>Eles aparecem somente dentro de servidores montados com o Moorly, não em pastas locais como o iCloud Drive.</p>
+<p>Eles aparecem somente dentro de servidores conectados com o Moorly, não em pastas locais como o iCloud Drive.</p>
 <h3>O SFTP por um host intermediário falha</h3>
 <p>O sshd do host intermediário precisa permitir o encaminhamento TCP (<code>AllowTcpForwarding yes</code>, o padrão). Para o host, digite o endereço como visto a partir do host intermediário.</p>
 <h3>Não recebo notificações do monitoramento de logs</h3>
