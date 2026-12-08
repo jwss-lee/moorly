@@ -56,6 +56,7 @@ Moorly fonctionne aussi avec des dossiers déjà présents sur votre Mac, comme 
 <p>Dans <b>Réglages › Barre des menus › Afficher les serveurs</b>, choisissez <b>Liste</b>, <b>Arborescence</b> ou <b>Onglets</b>.</p>
 <ul>
 <li><b>Groupes</b> : définissez un groupe (par exemple, Production ou Développement) dans le champ <b>Groupe</b> de l’éditeur de connexion ou via <b>…</b> › <b>Groupe</b> sur le serveur. Les serveurs sans groupe sont classés automatiquement dans <b>Serveur</b> (SFTP, FTP, WebDAV) et <b>Cloud</b> (S3, OneDrive, Dropbox) ; les dossiers locaux ont leur propre groupe.</li>
+<li>Pour envoyer les mêmes fichiers vers tous les emplacements d’un groupe, utilisez <a href="#group-upload">Envoyer vers tout un groupe</a>.</li>
 <li><b>Arborescence</b> : repliez et dépliez les groupes et les serveurs avec ▸. Dépliez un serveur pour voir juste en dessous ses dossiers favoris, fréquents et récents. L’état est mémorisé.</li>
 <li><b>Onglets</b> : cliquez sur un onglet en haut (Tout ou un groupe) pour n’afficher que les serveurs et dossiers de ce groupe.</li>
 <li>À partir de 9 serveurs et dossiers locaux, un champ <b>Filtrer par nom de serveur</b> apparaît en haut. Si la liste dépasse la hauteur de l’écran, elle défile dans le panneau.</li>
@@ -119,6 +120,26 @@ Moorly fonctionne aussi avec des dossiers déjà présents sur votre Mac, comme 
 <li>La progression s’affiche dans la fenêtre de progression et dans la fenêtre <b>Transferts</b> ; vous pouvez arrêter depuis l’une ou l’autre. Après un arrêt, seuls les fichiers terminés restent à destination.</li>
 <li>Les dossiers liés à l’intérieur ne sont pas suivis, et les noms interdits à destination (comme <code>?</code> sur OneDrive) sont ignorés et signalés.</li>
 </ul>
+<h3 id="resume">Reprendre une copie arrêtée</h3>
+<p>Si une copie a été arrêtée, a manqué d’espace ou a partiellement échoué, <b>Reprendre</b> apparaît dans la fenêtre de progression (dans le Terminal, dans le bandeau en haut). Cliquez dessus pour ignorer les fichiers déjà terminés et ne traiter que le reste.</p>
+<ul>
+<li>La reprise suit les choix faits au départ : « Garder les deux » ne crée donc pas un « nom 2 » de plus.</li>
+<li>Pour un déplacement, les fichiers déjà déplacés n’existent plus à la source et sont donc exclus d’office. Les originaux supprimés entre-temps par quelqu’un sont ignorés et signalés.</li>
+<li>Seuls les fichiers entièrement vérifiés par Moorly comptent comme terminés. Un autre fichier de même taille déjà présent à destination n’est pas pris pour un fichier terminé.</li>
+</ul>
+
+<h3 id="group-upload">Envoyer vers tout un groupe</h3>
+<p>Envoyez en une fois les mêmes fichiers dans <b>le même dossier</b> de plusieurs serveurs et clouds d’un même <a href="#groups">groupe</a>, par exemple pour déployer un même fichier de configuration sur plusieurs serveurs de production.</p>
+<ol>
+<li>Pour commencer : <b>Envoyer vers le groupe « nom »…</b> dans le menu <b>…</b> d’un serveur (ou par clic droit dans la fenêtre des connexions), clic droit sur le titre d’un groupe dans le panneau, ou <b>Copier vers le groupe</b> dans la liste des fichiers du Terminal (des fichiers d’un serveur vers les autres serveurs du même groupe)</li>
+<li>Cochez les destinations, puis saisissez un dossier ou choisissez-le avec <b>Choisir…</b>. Le champ est vide la première fois ; ensuite, il reprend le dernier dossier utilisé pour ce groupe.</li>
+<li>Réglez <b>Créer le dossier s’il manque</b> et le traitement des noms existants (Remplacer, Garder les deux ou Ignorer), puis cliquez sur <b>Envoyer</b>.</li>
+</ol>
+<ul>
+<li>Avant de commencer, Moorly vérifie en une fois les noms existants et l’espace libre de toutes les destinations, et ne vous demande qu’une seule fois, si nécessaire.</li>
+<li>Les envois se font vers trois destinations à la fois, avec une ligne de progression par destination. <b>Réessayer les échecs</b> ignore les fichiers déjà envoyés à cette destination.</li>
+</ul>
+
 <div class="tip">Ce que vous trouvez dans la recherche de fichiers, les doublons ou l’utilisation du disque peut aussi être <b>supprimé</b> par un clic droit. Sur un cloud, l’élément va dans la corbeille du service ; sur un serveur, il est supprimé immédiatement, c’est pourquoi Moorly demande toujours d’abord.</div>
 
 <h2 id="vault">Coffres-forts Cryptomator (dossiers chiffrés)</h2>

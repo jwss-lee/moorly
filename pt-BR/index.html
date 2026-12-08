@@ -56,6 +56,7 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <p>Em <b>Ajustes › Barra de Menus › Mostrar servidores</b>, escolha <b>Lista</b>, <b>Árvore</b> ou <b>Abas</b>.</p>
 <ul>
 <li><b>Grupos</b>: defina um grupo (por exemplo, Produção ou Desenvolvimento) no campo <b>Grupo</b> do editor de conexão ou em <b>…</b> › <b>Grupo</b> no servidor. Servidores sem grupo são agrupados automaticamente em <b>Servidor</b> (SFTP, FTP, WebDAV) e <b>Nuvem</b> (S3, OneDrive, Dropbox); pastas locais têm seu próprio grupo.</li>
+<li>Para enviar os mesmos arquivos a todos os lugares de um grupo, use <a href="#group-upload">Enviar para um grupo inteiro</a>.</li>
 <li><b>Árvore</b>: recolha e expanda grupos e servidores com ▸. Ao expandir um servidor, as pastas favoritas, frequentes e recentes dele aparecem logo abaixo. O estado fica salvo.</li>
 <li><b>Abas</b>: clique em uma aba no topo (Tudo ou um grupo) para ver só os servidores e pastas desse grupo.</li>
 <li>Com 9 ou mais servidores e pastas locais, aparece no topo o campo <b>Filtrar por nome do servidor</b>. Se a lista for maior que a tela, ela rola dentro do painel.</li>
@@ -119,6 +120,26 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <li>O progresso aparece na janela de progresso e na janela <b>Transferências</b>, e dá para parar em qualquer uma delas. Ao parar, só os arquivos concluídos ficam no destino.</li>
 <li>Pastas vinculadas lá dentro não são seguidas, e nomes que o destino não aceita (como <code>?</code> no OneDrive) são ignorados e informados.</li>
 </ul>
+<h3 id="resume">Retomar uma cópia interrompida</h3>
+<p>Se uma cópia foi parada, ficou sem espaço ou falhou em parte, <b>Retomar</b> aparece na janela de progresso (no terminal, no aviso no topo). Clique para pular os arquivos já concluídos e fazer só o restante.</p>
+<ul>
+<li>Continua com as escolhas feitas no início, então “Manter Ambos” não cria outro “nome 2”.</li>
+<li>Ao mover, os arquivos já movidos não estão mais na origem e ficam de fora automaticamente. Originais que alguém apagou nesse meio-tempo são ignorados e informados.</li>
+<li>Só contam como concluídos os arquivos que o Moorly terminou de conferir. Outro arquivo do mesmo tamanho que já estava no destino não é confundido com um concluído.</li>
+</ul>
+
+<h3 id="group-upload">Enviar para um grupo inteiro</h3>
+<p>Envie os mesmos arquivos de uma vez para <b>a mesma pasta</b> em vários servidores e nuvens do mesmo <a href="#groups">grupo</a>, por exemplo para distribuir o mesmo arquivo de configuração a vários servidores de produção.</p>
+<ol>
+<li>Para começar: <b>Enviar para o grupo “nome”…</b> no menu <b>…</b> de um servidor (ou com o botão direito na janela de conexões), clique com o botão direito no título de um grupo no painel, ou <b>Copiar para o grupo</b> na Lista de Arquivos do terminal (arquivos de um servidor para os outros servidores do mesmo grupo)</li>
+<li>Marque os destinos e digite uma pasta ou escolha com <b>Escolher…</b>. Na primeira vez fica vazio; depois, vem preenchido com a última pasta usada nesse grupo.</li>
+<li>Defina <b>Criar a pasta se não existir</b> e o que fazer com nomes repetidos (Substituir, Manter Ambos ou Ignorar) e clique em <b>Enviar</b>.</li>
+</ol>
+<ul>
+<li>Antes de começar, o Moorly verifica de uma vez os nomes repetidos e o espaço livre em todos os destinos e só pergunta uma vez, se precisar.</li>
+<li>Envia para três destinos ao mesmo tempo, com uma linha de progresso por destino. <b>Repetir os que falharam</b> pula os arquivos já enviados para aquele destino.</li>
+</ul>
+
 <div class="tip">O que você encontrar na busca de arquivos, em Duplicados ou no Uso do Disco também pode ser <b>apagado</b> com o botão direito. Nas nuvens, vai para a lixeira do serviço; nos servidores, é apagado na hora, por isso o Moorly sempre pergunta antes.</div>
 
 <h2 id="vault">Cofres do Cryptomator (pastas criptografadas)</h2>

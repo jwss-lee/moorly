@@ -56,6 +56,7 @@ También puede trabajar con carpetas que ya están en tu Mac, como iCloud Drive 
 <p>En <b>Ajustes › Barra de menús › Mostrar servidores</b>, elige <b>Lista</b>, <b>Árbol</b> o <b>Pestañas</b>.</p>
 <ul>
 <li><b>Grupos</b>: define un grupo (por ejemplo, Producción o Desarrollo) en el campo <b>Grupo</b> del editor de conexión o desde <b>…</b> › <b>Grupo</b> en el servidor. Los servidores sin grupo se agrupan automáticamente en <b>Servidor</b> (SFTP, FTP, WebDAV) y <b>Nube</b> (S3, OneDrive, Dropbox); las carpetas locales tienen su propio grupo.</li>
+<li>Para subir los mismos archivos a todos los lugares de un grupo, usa <a href="#group-upload">Subir a todo un grupo</a>.</li>
 <li><b>Árbol</b>: pliega y despliega grupos y servidores con ▸. Al desplegar un servidor, sus carpetas favoritas, frecuentes y recientes aparecen justo debajo. El estado se recuerda.</li>
 <li><b>Pestañas</b>: haz clic en una pestaña de arriba (Todo o un grupo) para ver solo los servidores y carpetas de ese grupo.</li>
 <li>Con 9 o más servidores y carpetas locales aparece arriba el campo <b>Filtrar por nombre de servidor</b>. Si la lista es más alta que la pantalla, se desplaza dentro del panel.</li>
@@ -119,6 +120,26 @@ También puede trabajar con carpetas que ya están en tu Mac, como iCloud Drive 
 <li>El progreso se ve en la ventana de progreso y en la ventana <b>Transferencias</b>, y puedes detenerlo desde cualquiera de las dos. Al detenerlo, en el destino solo quedan los archivos terminados.</li>
 <li>No se entra en las carpetas enlazadas del interior, y los nombres que el destino no admite (como <code>?</code> en OneDrive) se omiten y se avisa.</li>
 </ul>
+<h3 id="resume">Reanudar una copia detenida</h3>
+<p>Si una copia se detuvo, se quedó sin espacio o falló en parte, aparece <b>Reanudar</b> en la ventana de progreso (en el terminal, en el aviso de arriba). Al pulsarlo, se omiten los archivos ya terminados y solo se hace el resto.</p>
+<ul>
+<li>Continúa con lo que elegiste al principio, así que «Conservar ambos» no crea otro «nombre 2».</li>
+<li>Al mover, los archivos ya movidos ya no están en el origen, así que quedan fuera solos. Los originales que alguien borró entretanto se omiten y se avisa.</li>
+<li>Solo cuentan como terminados los archivos que Moorly ya comprobó. Otro archivo del mismo tamaño que ya estaba en el destino no se confunde con uno terminado.</li>
+</ul>
+
+<h3 id="group-upload">Subir a todo un grupo</h3>
+<p>Sube los mismos archivos de una vez a <b>la misma carpeta</b> de varios servidores y nubes del mismo <a href="#groups">grupo</a>. Sirve, por ejemplo, para distribuir el mismo archivo de configuración a varios servidores de producción.</p>
+<ol>
+<li>Para empezar: <b>Subir al grupo «nombre»…</b> en el menú <b>…</b> de un servidor (o con clic derecho en la ventana de conexiones), clic derecho en el título de un grupo en el panel, o <b>Copiar al grupo</b> en la lista de archivos del terminal (archivos de un servidor a los demás servidores del mismo grupo)</li>
+<li>Marca los destinos y escribe una carpeta o elígela con <b>Elegir…</b>. La primera vez está vacía; después se rellena con la última carpeta usada en ese grupo.</li>
+<li>Define <b>Crear la carpeta si no existe</b> y qué hacer con los nombres repetidos (Reemplazar, Conservar ambos u Omitir), y haz clic en <b>Subir</b>.</li>
+</ol>
+<ul>
+<li>Antes de empezar, Moorly comprueba de una vez los nombres repetidos y el espacio libre de todos los destinos, y solo pregunta una vez si hace falta.</li>
+<li>Sube a tres destinos a la vez, con una línea de progreso por destino. <b>Reintentar los fallidos</b> omite los archivos que ya se subieron a ese destino.</li>
+</ul>
+
 <div class="tip">Lo que encuentres en la búsqueda de archivos, en Duplicados o en el uso del disco también se puede <b>eliminar</b> con clic derecho. En las nubes va a la papelera del servicio; en los servidores se borra al instante, así que Moorly siempre pregunta antes.</div>
 
 <h2 id="vault">Bóvedas de Cryptomator (carpetas cifradas)</h2>

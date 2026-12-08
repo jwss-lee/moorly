@@ -56,6 +56,7 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <p>Unter <b>Einstellungen › Menüleiste › Server anzeigen als</b> wählst du <b>Liste</b>, <b>Baum</b> oder <b>Tabs</b>.</p>
 <ul>
 <li><b>Gruppen</b>: Lege eine Gruppe (z. B. Produktion oder Entwicklung) im Feld <b>Gruppe</b> des Verbindungseditors oder über <b>…</b> › <b>Gruppe</b> beim Server fest. Server ohne Gruppe werden automatisch unter <b>Server</b> (SFTP, FTP, WebDAV) und <b>Cloud</b> (S3, OneDrive, Dropbox) zusammengefasst; lokale Ordner bilden eine eigene Gruppe.</li>
+<li>Um dieselben Dateien an alle Orte einer Gruppe hochzuladen, verwenden Sie <a href="#group-upload">In eine ganze Gruppe hochladen</a>.</li>
 <li><b>Baum</b>: Gruppen und Server mit ▸ ein- und ausklappen. Klappst du einen Server auf, erscheinen direkt darunter seine Favoriten sowie häufig und zuletzt verwendete Ordner. Der Zustand bleibt erhalten.</li>
 <li><b>Tabs</b>: Klicke oben auf einen Tab (Alle oder eine Gruppe), um nur deren Server und Ordner zu sehen.</li>
 <li>Ab 9 Servern und lokalen Ordnern erscheint oben das Feld <b>Nach Servername filtern</b>. Ist die Liste höher als der Bildschirm, scrollt sie im Bereich.</li>
@@ -119,6 +120,26 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <li>Der Fortschritt erscheint im Fortschrittsfenster und im Fenster <b>Übertragungen</b>; in beiden können Sie ihn stoppen. Danach bleiben am Ziel nur die fertigen Dateien.</li>
 <li>Verlinkten Ordnern im Inneren wird nicht gefolgt; Namen, die das Ziel nicht erlaubt (etwa <code>?</code> bei OneDrive), werden übersprungen und gemeldet.</li>
 </ul>
+<h3 id="resume">Gestoppten Kopiervorgang fortsetzen</h3>
+<p>Wurde ein Vorgang gestoppt, reichte der Speicherplatz nicht oder ist ein Teil fehlgeschlagen, erscheint im Fortschrittsfenster (im Terminal im Hinweis oben) <b>Fortsetzen</b>. Damit werden bereits fertige Dateien übersprungen und nur die übrigen übertragen.</p>
+<ul>
+<li>Es geht mit den anfangs gewählten Einstellungen weiter, daher entsteht bei „Beide behalten“ kein weiteres „Name 2“.</li>
+<li>Beim Verschieben fallen bereits verschobene Dateien automatisch weg, weil ihr Original schon gelöscht ist. Originale, die zwischenzeitlich jemand gelöscht hat, werden übersprungen und gemeldet.</li>
+<li>Als „fertig“ gelten nur Dateien, die Moorly vollständig geprüft hat. Eine andere, gleich große Datei, die schon am Ziel lag, wird nicht für eine fertige gehalten.</li>
+</ul>
+
+<h3 id="group-upload">In eine ganze Gruppe hochladen</h3>
+<p>Laden Sie dieselben Dateien auf einmal in <b>denselben Ordner</b> mehrerer Server und Clouds derselben <a href="#groups">Gruppe</a> hoch – etwa, um dieselbe Konfigurationsdatei auf mehrere Produktionsserver zu verteilen.</p>
+<ol>
+<li>Start: <b>In Gruppe „Name“ hochladen…</b> im <b>…</b>-Menü eines Servers (oder per Rechtsklick im Verbindungsfenster), Rechtsklick auf einen Gruppentitel im Panel oder <b>In Gruppe kopieren</b> in der Dateiliste des Terminals (Dateien eines Servers auf die anderen Server derselben Gruppe)</li>
+<li>Haken Sie die Ziele an und geben Sie einen Ordner ein oder wählen Sie ihn mit <b>Auswählen …</b>. Beim ersten Mal ist das Feld leer, danach steht dort der zuletzt für diese Gruppe verwendete Ordner.</li>
+<li>Legen Sie <b>Ordner erstellen, falls nicht vorhanden</b> und den Umgang mit gleichen Namen fest (Ersetzen, Beide behalten oder Überspringen) und klicken Sie auf <b>Hochladen</b>.</li>
+</ol>
+<ul>
+<li>Vor dem Start prüft Moorly gleiche Namen und freien Speicherplatz aller Ziele in einem Durchgang und fragt nur bei Bedarf einmal nach.</li>
+<li>Es wird an jeweils drei Ziele gleichzeitig hochgeladen, mit einer Fortschrittszeile pro Ziel. <b>Fehlgeschlagene wiederholen</b> überspringt Dateien, die dort schon hochgeladen sind.</li>
+</ul>
+
 <div class="tip">Was Sie in der Dateisuche, unter Duplikate oder in der Speicherbelegung finden, können Sie per Rechtsklick auch <b>löschen</b>. Bei Clouds landet es im Papierkorb des Dienstes, auf Servern wird es sofort gelöscht – deshalb fragt Moorly immer zuerst.</div>
 
 <h2 id="vault">Cryptomator-Tresore (verschlüsselte Ordner)</h2>

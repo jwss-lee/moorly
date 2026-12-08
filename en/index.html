@@ -56,6 +56,7 @@ It can also work with folders already on your Mac, such as iCloud Drive or a Goo
 <p>In <b>Settings › Menu Bar › Show Servers As</b>, choose <b>List</b>, <b>Tree</b> or <b>Tabs</b>.</p>
 <ul>
 <li><b>Groups</b>: set a group (for example, Production or Development) in the <b>Group</b> field of the connection editor or from the server’s <b>…</b> › <b>Group</b> menu. Servers without a group are grouped automatically as <b>Server</b> (SFTP, FTP, WebDAV) and <b>Cloud</b> (S3, OneDrive, Dropbox); local folders get their own group.</li>
+<li>To upload the same files to every place in a group, use <a href="#group-upload">Upload to a whole group</a>.</li>
 <li><b>Tree</b>: collapse and expand groups and servers with ▸. Expand a server to see its favorite, frequent and recent folders right below it. Moorly remembers what you collapsed.</li>
 <li><b>Tabs</b>: click a tab at the top (All or a group) to see only that group’s servers and folders.</li>
 <li>With 9 or more servers and local folders, a <b>Filter by server name</b> field appears at the top. If the list is taller than the screen, it scrolls inside the panel.</li>
@@ -119,6 +120,26 @@ It can also work with folders already on your Mac, such as iCloud Drive or a Goo
 <li>Progress shows in the progress window and in the <b>Transfers</b> window, and you can stop it from either. When stopped, only finished files are left at the destination.</li>
 <li>Linked folders inside aren’t followed, and names the destination can’t use (such as <code>?</code> on OneDrive) are skipped and reported.</li>
 </ul>
+<h3 id="resume">Resuming a stopped copy</h3>
+<p>If a copy was stopped, ran out of space or partly failed, <b>Resume</b> appears in the progress window (in the terminal, in the notice at the top). Click it to skip files that are already done and copy only the rest.</p>
+<ul>
+<li>It continues with the choices you made at the start, so Keep Both doesn’t create yet another “name 2”.</li>
+<li>For a move, files already moved are gone from the source, so they’re left out automatically. Originals someone deleted in the meantime are skipped and reported.</li>
+<li>Only files Moorly has finished checking count as done. A different file of the same size that was already at the destination isn’t mistaken for a finished one.</li>
+</ul>
+
+<h3 id="group-upload">Upload to a whole group</h3>
+<p>Upload the same files at once to <b>the same folder</b> on several servers and clouds in the same <a href="#groups">group</a> — for example, to deploy the same config file to several production servers.</p>
+<ol>
+<li>Start: <b>Upload to Group “name”…</b> in a server’s <b>…</b> menu (or right-click it in the connections window), right-click a group title in the panel, or <b>Copy to Group</b> in the terminal file list (a server’s files to the other servers in the same group)</li>
+<li>Check the places to upload to, then type a folder or pick one with <b>Choose…</b>. It’s empty the first time; after that, the folder you last used for that group is filled in.</li>
+<li>Set <b>Create the folder if missing</b> and what to do with existing names (Replace, Keep Both or Skip), then click <b>Upload</b>.</li>
+</ol>
+<ul>
+<li>Before starting, Moorly checks existing names and free space at every place in one go, and asks only once, if needed.</li>
+<li>Uploads run to three places at a time, with one progress line per place. <b>Retry Failed</b> skips files already uploaded to that place.</li>
+</ul>
+
 <div class="tip">You can also <b>Delete</b> what you find in File search, Duplicates and Disk Usage by right-clicking it. Cloud items go to that service’s trash; server items are deleted right away, so Moorly always asks first.</div>
 
 <h2 id="vault">Cryptomator vaults (encrypted folders)</h2>
