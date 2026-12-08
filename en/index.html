@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Getting started</a><a href="#panel">Menu bar panel</a><a href="#drop">Drag to upload</a><a href="#local">Local folders</a>
-<a href="#context">Finder shortcut menu</a><a href="#vault">Vaults</a><a href="#search">File search</a><a href="#logs">Live logs</a><a href="#terminal">Terminal</a><a href="#ai">AI access</a>
+<a href="#context">Finder shortcut menu</a><a href="#copy">Copy and move</a><a href="#vault">Vaults</a><a href="#search">File search</a><a href="#logs">Live logs</a><a href="#terminal">Terminal</a><a href="#ai">AI access</a>
 <a href="#permissions">Permissions</a><a href="#pro">Free and Pro</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
 
@@ -95,9 +95,31 @@ It can also work with folders already on your Mac, such as iCloud Drive or a Goo
 <tr><td>Add to Favorites</td><td>1 folder</td><td>Add to ★ in the menu bar panel</td></tr>
 <tr><td>Copy Share Link</td><td>1 item</td><td>A share link for S3, OneDrive or Dropbox</td></tr>
 <tr><td>Compress as tar.gz/zip, Extract, Duplicate on Server</td><td>1 or more</td><td>Done on the server, without downloading (SFTP)</td></tr>
+<tr><td>Copy or Move Elsewhere…</td><td>1 or more</td><td>Copy or move to another server, cloud or your Mac (<a href="#copy">below</a>)</td></tr>
 <tr class="action-keep"><td>Always Keep on This Mac / Stop Keeping</td><td>1 or more</td><td>Downloads ahead of time and keeps up with server changes, so it opens even when the server can’t be reached. For a folder, everything inside follows</td></tr>
 </table>
-<p class="muted">If an action isn’t available for the server type, Moorly tells you why.</p>
+<p class="muted">Only the items that work for the connection type appear. For example, Open in Terminal and compressing on the server appear only for SFTP, and share links only for S3, OneDrive and Dropbox.</p>
+
+<h2 id="copy">Copying and moving between servers and clouds</h2>
+<p>Copy or move files and folders <b>between your connections</b> — for example, photos from Dropbox to your NAS, or a server backup to OneDrive. Files pass through this Mac.</p>
+<ol>
+<li>Choose <b>Copy or Move Elsewhere…</b> in one of these places:
+<ul>
+<li>Finder: Control-click inside a connected folder</li>
+<li>File search results, Disk Usage: right-click an item</li>
+<li>Terminal file list: right-click an item</li>
+</ul></li>
+<li>On the left, choose a server or cloud and double-click folders to go into them. You can also type a path. Each server starts in the folder you last used.</li>
+<li>Click <b>Copy Here</b> or <b>Move Here</b>.</li>
+</ol>
+<ul>
+<li><b>If a name already exists</b>, choose Replace, Keep Both (“name 2”) or Skip. Folders are merged.</li>
+<li><b>Safe</b>: each file is uploaded under a temporary name and gets its real name only after its size (and, when the cloud provides one, its content hash) is checked. A move deletes the original only for files checked this way.</li>
+<li><b>Free space</b> is checked before starting, and Moorly asks if it looks too small. If space runs out partway, the copy stops there.</li>
+<li>Progress shows in the progress window and in the <b>Transfers</b> window, and you can stop it from either. When stopped, only finished files are left at the destination.</li>
+<li>Linked folders inside aren’t followed, and names the destination can’t use (such as <code>?</code> on OneDrive) are skipped and reported.</li>
+</ul>
+<div class="tip">You can also <b>Delete</b> what you find in File search, Duplicates and Disk Usage by right-clicking it. Cloud items go to that service’s trash; server items are deleted right away, so Moorly always asks first.</div>
 
 <h2 id="vault">Cryptomator vaults (encrypted folders)</h2>
 <p>Files are encrypted on this Mac before they're uploaded. The server only stores unreadable names and contents, so your cloud provider, the server admin or someone who steals your account can't see them. Vaults use the standard Cryptomator format, so the Cryptomator apps (Windows, iPhone, Android) can open the same vault.</p>
@@ -188,6 +210,8 @@ It can also work with folders already on your Mac, such as iCloud Drive or a Goo
 <p>The server couldn’t be reached or your sign-in expired. Choose <b>…</b> › <b>Try Again</b> in the panel, or click the warning to sign in again.</p>
 <h3>Folders I open in the Finder don’t appear in Recent</h3>
 <p>Recent lists only folders you open in the Finder inside servers connected with Moorly; other folders on your Mac aren’t recorded. If a server folder you opened is missing, close and reopen the panel.</p>
+<h3>Changes on the server show up late in the Finder</h3>
+<p>Folders open in a Finder window are checked against the server again within a few seconds. Folders you opened long ago are checked every few minutes; to see changes right away, open the folder again in the Finder or click <b>⋯ › Refresh</b> in the menu bar panel.</p>
 <h3>There are no Moorly items in the shortcut menu</h3>
 <p>They appear only inside servers connected with Moorly, not in local folders such as iCloud Drive.</p>
 <h3>SFTP through a jump host fails</h3>

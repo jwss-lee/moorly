@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Premiers pas</a><a href="#panel">Panneau de la barre des menus</a><a href="#drop">Glisser pour envoyer</a><a href="#local">Dossiers locaux</a>
-<a href="#context">Menu contextuel du Finder</a><a href="#vault">Coffres-forts</a><a href="#search">Recherche de fichiers</a><a href="#logs">Journaux en direct</a><a href="#terminal">Terminal</a><a href="#ai">Accès IA</a>
+<a href="#context">Menu contextuel du Finder</a><a href="#copy">Copier et déplacer</a><a href="#vault">Coffres-forts</a><a href="#search">Recherche de fichiers</a><a href="#logs">Journaux en direct</a><a href="#terminal">Terminal</a><a href="#ai">Accès IA</a>
 <a href="#permissions">Autorisations</a><a href="#pro">Gratuit et Pro</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
 
@@ -95,9 +95,31 @@ Moorly fonctionne aussi avec des dossiers déjà présents sur votre Mac, comme 
 <tr><td>Ajouter aux favoris</td><td>1 dossier</td><td>Ajouter à ★ dans le panneau de la barre des menus</td></tr>
 <tr><td>Copier le lien de partage</td><td>1 élément</td><td>Un lien de partage pour S3, OneDrive ou Dropbox</td></tr>
 <tr><td>Compresser en tar.gz/zip sur le serveur, Décompresser sur le serveur, Dupliquer sur le serveur</td><td>1 ou plus</td><td>Effectué sur le serveur, sans téléchargement (SFTP)</td></tr>
+<tr><td>Copier ou déplacer ailleurs…</td><td>1 ou plus</td><td>Copier ou déplacer vers un autre serveur, un autre cloud ou votre Mac (<a href="#copy">voir plus bas</a>)</td></tr>
 <tr class="action-keep"><td>Toujours conserver sur ce Mac / Ne plus conserver</td><td>1 ou plus</td><td>Télécharge à l’avance et suit les modifications du serveur : l’élément s’ouvre même sans connexion au serveur. Pour un dossier, tout son contenu suit</td></tr>
 </table>
-<p class="muted">Si une action n’est pas disponible pour ce type de serveur, Moorly vous en indique la raison.</p>
+<p class="muted">Seuls les éléments disponibles pour le type de connexion apparaissent. Par exemple, le Terminal et la compression sur le serveur n’apparaissent qu’en SFTP, et les liens de partage qu’avec S3, OneDrive et Dropbox.</p>
+
+<h2 id="copy">Copier et déplacer entre serveurs et clouds</h2>
+<p>Copiez ou déplacez fichiers et dossiers <b>d’une connexion à l’autre</b> : par exemple, des photos de Dropbox vers votre NAS, ou une sauvegarde de serveur vers OneDrive. Les fichiers transitent par ce Mac.</p>
+<ol>
+<li>Choisissez <b>Copier ou déplacer ailleurs…</b> à l’un de ces endroits :
+<ul>
+<li>Finder : clic droit dans un dossier connecté</li>
+<li>Résultats de la recherche de fichiers, utilisation du disque : clic droit sur un élément</li>
+<li>Liste des fichiers du Terminal : clic droit sur un élément</li>
+</ul></li>
+<li>À gauche, choisissez un serveur ou un cloud, puis double-cliquez sur les dossiers pour y entrer. Vous pouvez aussi saisir un chemin. Chaque serveur s’ouvre sur le dernier dossier utilisé.</li>
+<li>Cliquez sur <b>Copier ici</b> ou <b>Déplacer ici</b>.</li>
+</ol>
+<ul>
+<li><b>Si le nom existe déjà</b>, choisissez Remplacer, Garder les deux (« nom 2 ») ou Ignorer. Les dossiers sont fusionnés.</li>
+<li><b>En toute sécurité</b> : chaque fichier est envoyé sous un nom temporaire et ne prend son vrai nom qu’après vérification de sa taille (et de son empreinte, si le cloud la fournit). Un déplacement ne supprime l’original que des fichiers ainsi vérifiés.</li>
+<li>L’<b>espace libre</b> est vérifié avant de commencer ; s’il semble insuffisant, Moorly vous le demande. Si l’espace vient à manquer en cours de route, l’opération s’arrête là.</li>
+<li>La progression s’affiche dans la fenêtre de progression et dans la fenêtre <b>Transferts</b> ; vous pouvez arrêter depuis l’une ou l’autre. Après un arrêt, seuls les fichiers terminés restent à destination.</li>
+<li>Les dossiers liés à l’intérieur ne sont pas suivis, et les noms interdits à destination (comme <code>?</code> sur OneDrive) sont ignorés et signalés.</li>
+</ul>
+<div class="tip">Ce que vous trouvez dans la recherche de fichiers, les doublons ou l’utilisation du disque peut aussi être <b>supprimé</b> par un clic droit. Sur un cloud, l’élément va dans la corbeille du service ; sur un serveur, il est supprimé immédiatement, c’est pourquoi Moorly demande toujours d’abord.</div>
 
 <h2 id="vault">Coffres-forts Cryptomator (dossiers chiffrés)</h2>
 <p>Les fichiers sont chiffrés sur ce Mac avant d’être envoyés. Le serveur ne stocke que des noms et des contenus illisibles : ni votre fournisseur cloud, ni l’administrateur du serveur, ni quelqu’un qui volerait votre compte ne peut les lire. Les coffres utilisent le format Cryptomator standard, donc les apps Cryptomator (Windows, iPhone, Android) peuvent ouvrir le même coffre.</p>
@@ -188,6 +210,8 @@ Moorly fonctionne aussi avec des dossiers déjà présents sur votre Mac, comme 
 <p>Le serveur est injoignable ou votre connexion a expiré. Choisissez <b>…</b> › <b>Réessayer</b> dans le panneau, ou cliquez sur l’avertissement pour vous reconnecter.</p>
 <h3>Les dossiers que j’ouvre dans le Finder n’apparaissent pas dans Récents</h3>
 <p>Les dossiers récents ne comprennent que les dossiers ouverts dans le Finder à l’intérieur des serveurs connectés avec Moorly ; les autres dossiers de votre Mac ne sont pas enregistrés. Si un dossier de serveur ouvert n’apparaît pas, fermez puis rouvrez le panneau.</p>
+<h3>Les modifications faites sur le serveur apparaissent en retard dans le Finder</h3>
+<p>Les dossiers ouverts dans une fenêtre du Finder sont remis à jour avec le serveur en quelques secondes. Les dossiers ouverts il y a longtemps sont vérifiés toutes les quelques minutes ; pour voir les changements tout de suite, rouvrez le dossier dans le Finder ou cliquez sur <b>⋯ › Actualiser</b> dans le panneau de la barre des menus.</p>
 <h3>Le menu contextuel ne contient aucun élément Moorly</h3>
 <p>Ils n’apparaissent que dans les serveurs connectés avec Moorly, pas dans les dossiers locaux comme iCloud Drive.</p>
 <h3>La connexion SFTP via un hôte de rebond échoue</h3>

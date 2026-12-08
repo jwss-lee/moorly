@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Primeiros passos</a><a href="#panel">Painel da barra de menus</a><a href="#drop">Arrastar para enviar</a><a href="#local">Pastas locais</a>
-<a href="#context">Menu de atalhos do Finder</a><a href="#vault">Cofres</a><a href="#search">Busca de arquivos</a><a href="#logs">Logs ao vivo</a><a href="#terminal">Terminal</a><a href="#ai">Acesso por IA</a>
+<a href="#context">Menu de atalhos do Finder</a><a href="#copy">Copiar e mover</a><a href="#vault">Cofres</a><a href="#search">Busca de arquivos</a><a href="#logs">Logs ao vivo</a><a href="#terminal">Terminal</a><a href="#ai">Acesso por IA</a>
 <a href="#permissions">Permissões</a><a href="#pro">Gratuito e Pro</a><a href="#faq">Perguntas frequentes</a><a href="#contact">Contato</a>
 </nav>
 
@@ -95,9 +95,31 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <tr><td>Adicionar aos Favoritos</td><td>1 pasta</td><td>Adiciona a ★ no painel da barra de menus</td></tr>
 <tr><td>Copiar Link de Compartilhamento</td><td>1 item</td><td>Um link de compartilhamento para S3, OneDrive ou Dropbox</td></tr>
 <tr><td>Comprimir como tar.gz/zip, Descomprimir, Duplicar no Servidor</td><td>1 ou mais</td><td>Executado no servidor, sem baixar (SFTP)</td></tr>
+<tr><td>Copiar ou mover para outro lugar…</td><td>1 ou mais</td><td>Copia ou move para outro servidor, outra nuvem ou o seu Mac (<a href="#copy">veja abaixo</a>)</td></tr>
 <tr class="action-keep"><td>Manter Sempre neste Mac / Parar de Manter</td><td>1 ou mais</td><td>Baixa antes e acompanha as mudanças do servidor, então abre mesmo sem conexão com o servidor. Em uma pasta, vale para todo o conteúdo</td></tr>
 </table>
-<p class="muted">Se uma ação não estiver disponível para o tipo de servidor, o Moorly explica o motivo.</p>
+<p class="muted">Só aparecem os itens que funcionam com o tipo de conexão. Por exemplo, Terminal e comprimir no servidor aparecem apenas no SFTP, e links de compartilhamento apenas no S3, OneDrive e Dropbox.</p>
+
+<h2 id="copy">Copiar e mover entre servidores e nuvens</h2>
+<p>Copie ou mova arquivos e pastas <b>entre suas conexões</b>: por exemplo, fotos do Dropbox para o seu NAS ou um backup do servidor para o OneDrive. Os arquivos passam por este Mac.</p>
+<ol>
+<li>Escolha <b>Copiar ou mover para outro lugar…</b> em um destes lugares:
+<ul>
+<li>Finder: clique com o botão direito dentro de uma pasta conectada</li>
+<li>Resultados da busca de arquivos, Uso do Disco: clique com o botão direito em um item</li>
+<li>Lista de Arquivos do terminal: clique com o botão direito em um item</li>
+</ul></li>
+<li>À esquerda, escolha um servidor ou uma nuvem e clique duas vezes nas pastas para entrar. Você também pode digitar o caminho. Cada servidor começa na última pasta usada.</li>
+<li>Clique em <b>Copiar Aqui</b> ou <b>Mover para cá</b>.</li>
+</ol>
+<ul>
+<li><b>Se o nome já existir</b>, escolha Substituir, Manter Ambos (“nome 2”) ou Ignorar. Pastas são mescladas.</li>
+<li><b>Com segurança</b>: cada arquivo é enviado com um nome temporário e só recebe o nome real depois que o tamanho (e a impressão digital do conteúdo, se a nuvem informar) é conferido. Ao mover, só é apagado o original dos arquivos conferidos assim.</li>
+<li>O <b>espaço livre</b> é verificado antes de começar e, se parecer insuficiente, o Moorly pergunta. Se o espaço acabar no meio, a operação para ali.</li>
+<li>O progresso aparece na janela de progresso e na janela <b>Transferências</b>, e dá para parar em qualquer uma delas. Ao parar, só os arquivos concluídos ficam no destino.</li>
+<li>Pastas vinculadas lá dentro não são seguidas, e nomes que o destino não aceita (como <code>?</code> no OneDrive) são ignorados e informados.</li>
+</ul>
+<div class="tip">O que você encontrar na busca de arquivos, em Duplicados ou no Uso do Disco também pode ser <b>apagado</b> com o botão direito. Nas nuvens, vai para a lixeira do serviço; nos servidores, é apagado na hora, por isso o Moorly sempre pergunta antes.</div>
 
 <h2 id="vault">Cofres do Cryptomator (pastas criptografadas)</h2>
 <p>Os arquivos são criptografados neste Mac antes de serem enviados. O servidor guarda apenas nomes e conteúdos ilegíveis, então nem seu provedor de nuvem, nem o administrador do servidor, nem quem roubar sua conta consegue vê-los. Os cofres usam o formato padrão do Cryptomator, por isso os apps do Cryptomator (Windows, iPhone, Android) abrem o mesmo cofre.</p>
@@ -188,6 +210,8 @@ Ele também funciona com pastas que já estão no seu Mac, como o iCloud Drive o
 <p>Não foi possível acessar o servidor ou a sua sessão expirou. Escolha <b>…</b> › <b>Tentar Novamente</b> no painel ou clique no aviso para iniciar sessão novamente.</p>
 <h3>As pastas que abro no Finder não aparecem em Recentes</h3>
 <p>Em Recentes aparecem só as pastas que você abre no Finder dentro dos servidores conectados pelo Moorly; outras pastas do Mac não são registradas. Se uma pasta do servidor que você abriu não aparecer, feche e abra o painel de novo.</p>
+<h3>Arquivos alterados no servidor demoram a aparecer no Finder</h3>
+<p>Pastas abertas em uma janela do Finder são conferidas de novo com o servidor em poucos segundos. Pastas abertas há mais tempo são verificadas a cada poucos minutos; para ver na hora, abra a pasta de novo no Finder ou clique em <b>⋯ › Atualizar</b> no painel da barra de menus.</p>
 <h3>Não há itens do Moorly no menu de atalhos</h3>
 <p>Eles aparecem somente dentro de servidores conectados com o Moorly, não em pastas locais como o iCloud Drive.</p>
 <h3>O SFTP por um host intermediário falha</h3>

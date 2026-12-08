@@ -14,7 +14,7 @@
 
 <nav class="toc">
 <a href="#start">Erste Schritte</a><a href="#panel">Bereich in der Menüleiste</a><a href="#drop">Hochladen per Drag &amp; Drop</a><a href="#local">Lokale Ordner</a>
-<a href="#context">Kontextmenü im Finder</a><a href="#vault">Tresore</a><a href="#search">Dateisuche</a><a href="#logs">Live-Logs</a><a href="#terminal">Terminal</a><a href="#ai">KI-Zugriff</a>
+<a href="#context">Kontextmenü im Finder</a><a href="#copy">Kopieren und verschieben</a><a href="#vault">Tresore</a><a href="#search">Dateisuche</a><a href="#logs">Live-Logs</a><a href="#terminal">Terminal</a><a href="#ai">KI-Zugriff</a>
 <a href="#permissions">Berechtigungen</a><a href="#pro">Gratis und Pro</a><a href="#faq">Häufige Fragen</a><a href="#contact">Kontakt</a>
 </nav>
 
@@ -95,9 +95,31 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <tr><td>Zu Favoriten hinzufügen</td><td>1 Ordner</td><td>Zu ★ im Bereich in der Menüleiste hinzufügen</td></tr>
 <tr><td>Freigabelink kopieren</td><td>1 Objekt</td><td>Ein Freigabelink für S3, OneDrive oder Dropbox</td></tr>
 <tr><td>Auf dem Server als tar.gz/zip komprimieren, Auf dem Server entpacken, Auf dem Server duplizieren</td><td>1 oder mehr</td><td>Wird auf dem Server ausgeführt, ohne Download (SFTP)</td></tr>
+<tr><td>An anderen Ort kopieren oder verschieben…</td><td>1 oder mehr</td><td>Auf einen anderen Server, in eine andere Cloud oder auf Ihren Mac kopieren oder verschieben (<a href="#copy">siehe unten</a>)</td></tr>
 <tr class="action-keep"><td>Immer auf diesem Mac behalten / Nicht mehr behalten</td><td>1 oder mehr</td><td>Lädt vorab und hält Änderungen vom Server aktuell, sodass sich die Objekte auch ohne Serververbindung öffnen lassen. Bei einem Ordner gilt das für den ganzen Inhalt</td></tr>
 </table>
-<p class="muted">Ist eine Aktion für den Servertyp nicht verfügbar, teilt Moorly Ihnen den Grund mit.</p>
+<p class="muted">Es erscheinen nur die Objekte, die für den Verbindungstyp funktionieren. Terminal und Komprimieren auf dem Server gibt es zum Beispiel nur bei SFTP, Freigabelinks nur bei S3, OneDrive und Dropbox.</p>
+
+<h2 id="copy">Kopieren und Verschieben zwischen Servern und Clouds</h2>
+<p>Kopieren oder verschieben Sie Dateien und Ordner <b>zwischen Ihren Verbindungen</b> – etwa Fotos von Dropbox auf Ihr NAS oder ein Server-Backup zu OneDrive. Die Dateien laufen dabei über diesen Mac.</p>
+<ol>
+<li>Wählen Sie an einer dieser Stellen <b>An anderen Ort kopieren oder verschieben…</b>:
+<ul>
+<li>Finder: Rechtsklick in einem verbundenen Ordner</li>
+<li>Ergebnisse der Dateisuche, Speicherbelegung: Rechtsklick auf ein Objekt</li>
+<li>Dateiliste im Terminal: Rechtsklick auf ein Objekt</li>
+</ul></li>
+<li>Wählen Sie links einen Server oder eine Cloud und öffnen Sie Ordner per Doppelklick. Sie können den Pfad auch eingeben. Jeder Server startet im zuletzt verwendeten Ordner.</li>
+<li>Klicken Sie auf <b>Hierher kopieren</b> oder <b>Hierher verschieben</b>.</li>
+</ol>
+<ul>
+<li><b>Gibt es den Namen schon</b>, wählen Sie Ersetzen, Beide behalten („Name 2“) oder Überspringen. Ordner werden zusammengeführt.</li>
+<li><b>Sicher</b>: Jede Datei wird unter einem temporären Namen hochgeladen und erhält ihren echten Namen erst, nachdem die Größe (und, wenn die Cloud ihn liefert, der Inhalts-Hash) geprüft wurde. Beim Verschieben wird nur das Original solcher geprüften Dateien gelöscht.</li>
+<li>Der <b>freie Speicherplatz</b> wird vor dem Start geprüft; reicht er voraussichtlich nicht, fragt Moorly nach. Ist der Platz unterwegs voll, stoppt der Vorgang dort.</li>
+<li>Der Fortschritt erscheint im Fortschrittsfenster und im Fenster <b>Übertragungen</b>; in beiden können Sie ihn stoppen. Danach bleiben am Ziel nur die fertigen Dateien.</li>
+<li>Verlinkten Ordnern im Inneren wird nicht gefolgt; Namen, die das Ziel nicht erlaubt (etwa <code>?</code> bei OneDrive), werden übersprungen und gemeldet.</li>
+</ul>
+<div class="tip">Was Sie in der Dateisuche, unter Duplikate oder in der Speicherbelegung finden, können Sie per Rechtsklick auch <b>löschen</b>. Bei Clouds landet es im Papierkorb des Dienstes, auf Servern wird es sofort gelöscht – deshalb fragt Moorly immer zuerst.</div>
 
 <h2 id="vault">Cryptomator-Tresore (verschlüsselte Ordner)</h2>
 <p>Dateien werden auf diesem Mac verschlüsselt, bevor sie hochgeladen werden. Auf dem Server liegen nur unlesbare Namen und Inhalte – weder dein Cloud-Anbieter noch der Server-Admin noch jemand, der dein Konto stiehlt, kann sie lesen. Tresore nutzen das Standard-Cryptomator-Format, daher können auch die Cryptomator-Apps (Windows, iPhone, Android) denselben Tresor öffnen.</p>
@@ -188,6 +210,8 @@ Moorly kann auch mit Ordnern arbeiten, die sich bereits auf Ihrem Mac befinden, 
 <p>Der Server war nicht erreichbar oder Ihre Anmeldung ist abgelaufen. Wählen Sie im Bereich <b>…</b> › <b>Erneut versuchen</b> oder klicken Sie auf die Warnung, um sich erneut anzumelden.</p>
 <h3>Im Finder geöffnete Ordner erscheinen nicht unter „Zuletzt“</h3>
 <p>Unter „Zuletzt“ erscheinen nur Ordner, die Sie im Finder innerhalb der mit Moorly verbundenen Server öffnen; andere Ordner auf Ihrem Mac werden nicht erfasst. Fehlt ein geöffneter Serverordner, schließen Sie das Panel und öffnen Sie es erneut.</p>
+<h3>Änderungen auf dem Server erscheinen im Finder verspätet</h3>
+<p>Ordner, die in einem Finder-Fenster geöffnet sind, werden innerhalb weniger Sekunden wieder mit dem Server abgeglichen. Länger zurückliegend geöffnete Ordner werden alle paar Minuten geprüft. Um Änderungen sofort zu sehen, öffnen Sie den Ordner im Finder erneut oder klicken Sie im Menüleisten-Panel auf <b>⋯ › Aktualisieren</b>.</p>
 <h3>Im Kontextmenü gibt es keine Moorly-Objekte</h3>
 <p>Sie erscheinen nur auf Servern, die mit Moorly verbunden sind, nicht in lokalen Ordnern wie iCloud Drive.</p>
 <h3>SFTP über einen Sprunghost schlägt fehl</h3>
